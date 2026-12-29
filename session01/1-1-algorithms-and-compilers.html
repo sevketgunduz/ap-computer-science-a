@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Algorithms and Compilers | AP CS A</title>
+<style>
+:root{--bar:#282A35;--green:#04AA6D;--green-dark:#059862;--side:#E7E9EB;--text:#000;--muted:#555;
+--code-bg:#fff;--ex:#E7E9EB;--note:#ffffcc;--note-edge:#ffeb3b;--try:#D9EEE1;--line:#ccc;--crimson:#DC143C}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.5 Verdana,"Segoe UI",sans-serif}
+a{color:#0b57d0}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;z-index:20;
+box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.topbar .brand{color:#fff;text-decoration:none;font:700 21px "Segoe UI",Arial,sans-serif;padding:0 18px;white-space:nowrap}
+.topbar .brand b{color:var(--green)}
+.topbar nav{display:flex;height:100%;overflow-x:auto}
+.topbar nav a{color:#fff;text-decoration:none;padding:0 16px;display:flex;align-items:center;font:15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+.topbar nav a:hover{background:#000}
+.topbar nav a.active{background:var(--green)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 14px;cursor:pointer;height:100%}
+.sidebar{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--side);overflow-y:auto;padding:12px 0 40px;z-index:10}
+.sidebar h4{margin:16px 16px 6px;font:700 17px "Segoe UI",Arial,sans-serif}
+.sidebar a{display:block;padding:3px 16px;color:#000;text-decoration:none;font-size:14px}
+.sidebar a:hover{background:#ccc}
+.sidebar a.active{background:var(--green);color:#fff}
+.sidebar .sub a{padding-left:30px;font-size:12.5px;color:#333}
+.sidebar .sub a:hover{color:#000}
+main{margin-left:240px;padding:76px 32px 60px;max-width:1080px}
+h1{font:400 42px "Segoe UI",Arial,sans-serif;margin:10px 0 0}
+.subtitle{color:var(--muted);margin:2px 0 18px;font-size:14px}
+h2{font:400 28px/1.3 "Segoe UI",Arial,sans-serif;margin:24px 0 12px}
+h2 .lo{display:inline-block;background:var(--bar);color:#fff;font:700 15px Consolas,monospace;padding:3px 9px;border-radius:4px;
+vertical-align:5px;margin-right:4px}
+h3{font:400 22px "Segoe UI",Arial,sans-serif}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--crimson);background:rgba(222,222,222,.35)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:5px;
+font:17px "Segoe UI",Arial,sans-serif}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{visibility:hidden}
+.example{position:relative;background:var(--ex);padding:16px;margin:16px 0;border-radius:4px}
+.example .ex-head{font:400 20px "Segoe UI",Arial,sans-serif;margin:0 0 10px}
+.example pre{margin:0;background:var(--code-bg);border-left:4px solid var(--green);padding:12px 14px;overflow-x:auto}
+.example pre code{color:#000;background:none;font-size:15px;line-height:1.45}
+.example.plain pre{border-left-color:#999;background:#f8f8f8}
+.copy{position:absolute;top:10px;right:10px;font:12px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;
+padding:3px 9px;cursor:pointer;opacity:.75}
+.example .ex-head + .copy{top:14px}
+.copy:hover{opacity:1}
+.jk{color:mediumblue}.js{color:brown}.jc{color:green}.jn{color:red}.jt{color:#0a7a6a}
+.note{background:var(--note);border-left:6px solid var(--note-edge);padding:4px 16px;margin:16px 0}
+.tryit{background:var(--try);padding:2px 20px 8px;margin:20px 0;border-radius:4px}
+.tryit h3{margin:14px 0 6px}
+.tryit .example{background:#c3e3cf}
+details.solution{margin:12px 0 18px}
+details.solution summary{display:inline-block;background:var(--green);color:#fff;padding:8px 18px;border-radius:5px;cursor:pointer;
+font:16px "Segoe UI",Arial,sans-serif;list-style:none;user-select:none}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::after{content:" \276F"}
+details.solution[open] summary::after{content:" \276E"}
+details.solution summary:hover{background:var(--green-dark)}
+details.solution .hide,details.solution[open] .show{display:none}
+details.solution[open] .hide{display:inline}
+.sol-body{border:1px solid var(--line);border-top:4px solid var(--green);padding:4px 18px;margin-top:10px;background:#fafafa}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.w3table{border-collapse:collapse;width:100%;border:1px solid var(--line)}
+.w3table th,.w3table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}
+.w3table th{background:var(--side)}
+.w3table tbody tr:nth-child(even){background:#f1f1f1}
+ul,ol{padding-left:26px}
+li{margin:3px 0}
+.home-hero{background:var(--bar);color:#fff;text-align:center;padding:54px 20px;margin:-20px -32px 26px}
+.home-hero h1{font-size:52px;margin:0}
+.home-hero p{font-size:19px;color:#ddd}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--side);border-radius:6px;padding:8px 20px 18px}
+.card h2{font-size:24px}
+.card ol{padding-left:20px}
+.howto{background:var(--try);padding:6px 20px;border-radius:6px;margin-top:24px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid #ddd;padding-top:12px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-100%);transition:transform .2s;width:270px;box-shadow:2px 0 8px rgba(0,0,0,.3)}
+  body.side-open .sidebar{transform:none}
+  main{margin-left:0;padding:72px 16px 50px}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  .home-hero{margin:-16px -16px 20px}
+  .home-hero h1{font-size:36px}
+  .topbar .brand{font-size:18px;padding:0 8px}
+  .topbar nav a{padding:0 10px}
+}
+@media (max-width:600px){
+  .topbar nav a.home{display:none}
+  .topbar nav a{padding:0 8px;font-size:14px}
+  .menu-btn{padding:0 10px}
+}
+@media print{
+  .topbar,.sidebar,.navbtns,.copy{display:none}
+  main{margin:0;padding:0}
+  details.solution summary{display:none}
+}
+
+.topbar nav a.active{background:var(--green-dark)}
+.example h3{margin:0 0 10px;font-size:20px}.example h3 b{font-weight:400;color:var(--muted)}
+.example p,.example ol,.example ul{margin:10px 0}
+.example .example{padding:0;margin:10px 0;background:none}
+.example .example .ex-head{font:600 13px "Segoe UI",Arial,sans-serif;color:#444;margin:10px 0 4px}
+.example .table-wrap{background:#fff}
+.out pre{background:#1f2128!important;border-left-color:#8a8f9c!important}.example.out pre code{color:#f2f2f2}
+.out.bad pre{border-left-color:#ff8a8a!important}
+.tryit,.homew{padding:2px 20px 12px;margin:20px 0;border-radius:4px}
+.homew{background:#fff4d6}.homew .example{background:#fbe6b0}.homew h3,.tryit h3{margin:14px 0 6px}
+.tryit .example,.homew .example,.sol-body .example{padding:10px}
+.sol-body .example{background:var(--ex)}
+.example .copy,.example .example .copy{top:6px;right:6px}
+.example pre{padding-right:70px}
+.flow{display:flex;flex-wrap:wrap;gap:34px;margin:18px 0}
+.flow div{flex:1 1 190px;background:#fff;border:2px solid var(--green);border-radius:6px;padding:10px 14px;position:relative}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green-dark)}
+.flow b{display:block;font-size:18px}.flow code{display:inline-block;margin:4px 0}.flow span{display:block;font-size:14px}
+@media(max-width:700px){.flow{flex-direction:column}.flow div{flex:none}.flow div:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-32px;transform:none}}
+.sidebar .soon{display:block;padding:3px 16px;font-size:14px;color:#5c6066}
+.q{border:1px solid var(--line);border-radius:6px;padding:6px 18px 14px;margin:18px 0}
+.q h3{font:600 17px/1.45 "Segoe UI",Arial,sans-serif;margin:12px 0}
+.q .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #bbb;border-radius:5px;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;color:#000}
+.q .opt:hover:enabled{background:#eef6f1}.q .opt:disabled{color:#000;cursor:default}
+.q .opt.right{background:#c9efd9;border-color:#059862}.q .opt.wrong{background:#fbd5d5;border-color:#c62828}
+.q .why{background:#f4f4f4;padding:8px 14px;border-radius:4px;margin:10px 0 0}
+.score{position:sticky;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-weight:700;z-index:5}
+.score button{margin-left:12px;font:13px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 11px;cursor:pointer}
+.sess{list-style:none;padding:0}.sess li{padding:9px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;flex-wrap:wrap}
+.sess .t{flex:1 1 220px}.sess .r{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media print{.example,.tryit,.homew{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Show lessons">&#9776;</button>
+<a class="brand" href="../index.html">AP CS <b>A</b></a><nav><a href="../index.html" class="home">Home</a><a href="../index.html#unit1" class=active>Unit 1</a><a href="../index.html#unit2">Unit 2</a><a href="../index.html#unit3">Unit 3</a><a href="../index.html#unit4">Unit 4</a></nav></header>
+<aside class="sidebar"><h4>Session 1</h4><a href="../session01/index.html">Overview</a><a href="../session01/1-1-algorithms-and-compilers.html" class=active>1.1 Algorithms and Compilers</a><a href="../session01/1-2-variables-and-data-types.html">1.2 Variables and Data Types</a><a href="../session01/1-3-expressions-and-output.html">1.3 Expressions and Output</a><a href="../session01/1-4-assignment-and-input.html">1.4 Assignment and Input</a><a href="../session01/quiz.html">Session 1 Quiz</a><a href="../session01/beyond-the-exam.html">Beyond the Exam</a><h4>Session 2</h4><a href="../session02/index.html">Overview</a><h4>Coming next</h4><span class="soon">3. Objects and strings</span><span class="soon">4. Making decisions</span><span class="soon">5. Compound conditions</span><span class="soon">6. Loops</span><span class="soon">7. String algorithms and nested loops</span><span class="soon">8. Writing a class</span><span class="soon">9. References, static and this</span><span class="soon">10. Data and arrays</span><span class="soon">11. Array algorithms and text files</span><span class="soon">12. ArrayList</span><span class="soon">13. 2D arrays</span><span class="soon">14. Searching and sorting</span><span class="soon">15. Recursion</span><span class="soon">16. Mock exam review</span></aside>
+<main>
+<h1>Topic 1.1: Algorithms, Programming and Compilers</h1><p class="subtitle">Session 1 · Unit 1 · Learning objectives 1.1.A, 1.1.B, 1.1.C</p><div class="navbtns"><a class="btn" href="index.html">&#10094; Previous</a><a class="btn" href="1-2-variables-and-data-types.html">Next &#10095;</a></div><p>By the end of this page you can write an algorithm as clear steps, explain what happens between typing Java code and seeing its output, and name the kind of error you are looking at.</p><h2 id="what-is-an-algorithm">What is an algorithm?</h2><p>An <strong>algorithm</strong> is a step-by-step process for completing a task or solving a problem. You can write it in plain language or draw it as a diagram. A <strong>program</strong> is an algorithm written in a language that a computer can run.</p><p>The steps happen <strong>one at a time, in order</strong>. This is called <strong>sequencing</strong>. Change the order and you may change the result.</p>
+<div class="example"><h3><b>Example:</b> An algorithm in plain language</h3><p>Task: find the total price of three notebooks.</p><div class="example plain"><pre><code>1. Store the price of one notebook.
+2. Store the number of notebooks.
+3. Multiply the price by the number.
+4. Show the result.</code></pre></div><p>Step 3 cannot come before step 1, because there would be no price to multiply yet.</p></div>
+
+<div class="note"><p><strong>Common mistake.</strong> A step must have only one meaning. "Add some water" is not clear. "Add 200 ml of water" is.</p></div>
+<h2 id="your-first-java-program">Your first Java program</h2>
+<div class="example"><h3><b>Example:</b> Hello.java</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Hello</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Hello, AP Computer Science!&quot;</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>Hello, AP Computer Science!</code></pre></div></div>
+<div class="table-wrap"><table class="w3table"><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>public class Hello</code></td><td>The program lives in a class called <code>Hello</code>. The file must be named <code>Hello.java</code>.</td></tr><tr><td><code>public static void main(String[] args)</code></td><td>The starting point. Java runs the statements inside <code>main</code> from top to bottom.</td></tr><tr><td><code>System.out.println(...)</code></td><td>Shows text on the screen.</td></tr><tr><td><code>;</code></td><td>Ends a statement, like a full stop ends a sentence.</td></tr><tr><td><code>{ }</code></td><td>Braces mark where the class and the method begin and end.</td></tr></tbody></table></div><p>For now, copy the first two lines exactly. You will learn what each word means later in the course.</p><h2 id="from-code-to-output">From code to output</h2><p>Java code goes through two stages before you see a result.</p>
+<div class="flow"><div><b>Write</b><code>Hello.java</code><span>You type the source code</span></div><div><b>Compile</b><code>Hello.class</code><span>The compiler checks it and translates it</span></div><div><b>Run</b><code>Output</code><span>The Java Virtual Machine runs it</span></div></div>
+<p>You can write code in any text editor. Most programmers use an <strong>integrated development environment (IDE)</strong> such as VS Code, because it has tools to write, compile and run code in one place.</p><p>The <strong>compiler</strong> checks your code for some kinds of error. You must fix every error it finds before the program can run at all.</p><h2 id="three-types-of-error">Three types of error</h2><div class="table-wrap"><table class="w3table"><thead><tr><th>Error</th><th>What it is</th><th>How it is found</th></tr></thead><tbody><tr><td><strong>Syntax error</strong></td><td>The code breaks a rule of the Java language</td><td>The compiler reports it, and the program does not run</td></tr><tr><td><strong>Run-time error</strong></td><td>Something goes wrong while the program is running</td><td>The program usually stops suddenly</td></tr><tr><td><strong>Logic error</strong></td><td>The program runs but does the wrong thing</td><td>You test it with data whose answer you already know</td></tr></tbody></table></div>
+<div class="example"><h3><b>Example:</b> Syntax error: a missing semicolon</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Missing</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Hi&quot;</span>)
+    }
+}</code></pre></div><div class="example plain out bad"><div class="ex-head">Compiler message</div><pre><code>Missing.java:3: error: &#x27;;&#x27; expected
+        System.out.println(&quot;Hi&quot;)
+                                ^
+1 error</code></pre></div><p>The message gives the file name, the line number (3) and the problem.</p></div>
+
+<div class="example"><h3><b>Example:</b> Run-time error: dividing by zero</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Crash</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Start&quot;</span>);
+        <span class="jt">System</span>.out.println(<span class="jn">10</span> / <span class="jn">0</span>);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;End&quot;</span>);
+    }
+}</code></pre></div><div class="example plain out bad"><div class="ex-head">Output (the program stops)</div><pre><code>Start
+Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero
+	at Crash.main(Crash.java:4)</code></pre></div><p>The compiler accepted this code. The problem appeared only when line 4 ran, so <code>End</code> was never printed. A run-time error like this one, which the compiler did not detect, is called an <strong>exception</strong>.</p></div>
+
+<div class="example"><h3><b>Example:</b> Logic error: the wrong answer</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">WrongArea</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jc">// Area of a rectangle, 6 by 4. It should be 24.</span>
+        <span class="jt">System</span>.out.println(<span class="jn">6</span> + <span class="jn">4</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>10</code></pre></div><p>There is no message at all. You notice the error only because you know that the area should be 24.</p></div>
+<h2 id="exercises">Exercises</h2><p>Try each one before you open the solution.</p>
+<div class="tryit"><h3>Exercise 1: Put the steps in order</h3><p>These steps describe sending a photo to a friend. Put them in a correct order.</p><div class="example plain"><pre><code>A. Press Send.
+B. Open the messaging app.
+C. Choose the photo.
+D. Choose the friend.</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p><strong>B, D, C, A.</strong> In some apps you choose the photo before the friend, so B, C, D, A can also work. What cannot change: the app must be open first, and Send must come last.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 2: Name the error</h3><p>For each program, decide whether it has a syntax, run-time or logic error.</p><ol><li>A program prints the average of 4 and 8 as <code>12</code>.</li><li>A program will not start, because a <code>}</code> is missing.</li><li>A program prints two lines and then stops with <code>ArithmeticException</code>.</li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><strong>Logic error.</strong> The program ran, but the average of 4 and 8 is 6. It probably added the numbers and forgot to divide by 2.</li><li><strong>Syntax error.</strong> The compiler found it, so the program never ran.</li><li><strong>Run-time error.</strong> The program started and then failed. An exception is a type of run-time error.</li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 3: Fix the program</h3><p>This program has three syntax errors. Find and fix them.</p><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Welcome</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        system.out.println(<span class="js">&quot;Welcome&quot;</span>);
+        <span class="jt">System</span>.out.println(&quot;to <span class="jt">Java</span>)
+        <span class="jt">System</span>.out.println(<span class="js">&quot;class&quot;</span>);
+    }
+</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li>Line 3: <code>system</code> must be <code>System</code>. Java is <strong>case sensitive</strong>, so capital letters matter.</li><li>Line 4: the closing quotation mark and the semicolon are missing.</li><li>The last <code>}</code>, which closes the class, is missing.</li></ol><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Welcome</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Welcome&quot;</span>);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;to Java&quot;</span>);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;class&quot;</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>Welcome
+to Java
+class</code></pre></div><p>You may have counted the two problems in line 4 separately. That is fine, as long as you fixed both.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 4: Compile time or run time?</h3><p>For each problem, decide whether it stops the program at <strong>compile time</strong>, stops it at <strong>run time</strong>, or does not stop it at all.</p><ol><li><code>System.out.println(&quot;Hi&quot;);</code> is typed as <code>System.out.printn(&quot;Hi&quot;);</code></li><li>The program divides an <code>int</code> by zero.</li><li>The program prints <code>Good morning</code> at 9 in the evening.</li><li>The word <code>class</code> is typed as <code>clas</code>.</li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><strong>Compile time.</strong> There is no method called <code>printn</code>, and the compiler notices.</li><li><strong>Run time.</strong> The code follows the language rules, but the division fails with an <code>ArithmeticException</code>.</li><li><strong>It does not stop.</strong> This is a logic error. Only a person who checks the result can see it.</li><li><strong>Compile time.</strong> <code>clas</code> breaks a rule of the language.</li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 5: Follow the steps</h3><p>Follow this algorithm by hand with the numbers 8, 3 and 5. What does it show? What does the algorithm calculate?</p><div class="example plain"><pre><code>1. Read three numbers.
+2. Add the three numbers and call the result total.
+3. Subtract the first number from total.
+4. Show the result.</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p>The total is 8 + 3 + 5 = 16. After step 3 the result is 16 - 8 = 8, so it shows <strong>8</strong>.</p><p>The algorithm calculates the sum of the second and third numbers. A shorter algorithm would add only those two. Different algorithms can solve the same problem.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 6: Test it to find the bug</h3><p>This program should print the total price of 3 pens at 5 lira each and 2 books at 40 lira each. First work out the correct total by hand. Then find the logic error and fix it.</p><div class="example plain"><pre><code>public class Shopping {
+    public static void main(String[] args) {
+        System.out.println(3 * 5 + 40);
+    }
+}</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p>By hand: 3 × 5 = 15 and 2 × 40 = 80, so the total is 95. The program prints 55, because it counts only one book.</p><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Shopping</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="jn">3</span> * <span class="jn">5</span> + <span class="jn">2</span> * <span class="jn">40</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>95</code></pre></div><p>Working out the answer first is what makes the error visible.</p></div></details></div>
+<h2 id="homework">Homework</h2>
+<div class="homew"><h3>Homework 1: An everyday algorithm</h3><p>Write an algorithm for borrowing a book from your school library. Use 5 to 8 numbered steps. Then choose two steps and explain what goes wrong if you swap them.</p></div>
+
+<div class="homew"><h3>Homework 2: About me</h3><p>Write a program called <code>AboutMe</code> that prints your first name, your school and your favourite subject on three separate lines.</p></div>
+
+<div class="homew"><h3>Homework 3: Break it on purpose</h3><p>Take your <code>AboutMe</code> program and make one syntax error in it. Copy the compiler message into your notebook, then fix the error. Explain in one sentence how the message helped you find the problem.</p></div><div class="navbtns"><a class="btn" href="index.html">&#10094; Previous</a><a class="btn" href="1-2-variables-and-data-types.html">Next &#10095;</a></div>
+<footer>AP Computer Science A · aligned to the Course and Exam Description, V.1 (Fall 2025).</footer>
+</main>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('side-open');});
+document.querySelector('main').addEventListener('click',function(){document.body.classList.remove('side-open');});
+document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('side-open');});});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').innerText;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  });
+});
+var act=document.querySelector('.sidebar a.active');if(act){act.scrollIntoView({block:'center'});}
+</script>
+</body>
+</html>

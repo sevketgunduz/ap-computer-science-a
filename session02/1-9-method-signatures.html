@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.9 Method Signatures | AP CS A</title>
+<style>
+:root{--bar:#282A35;--green:#04AA6D;--green-dark:#059862;--side:#E7E9EB;--text:#000;--muted:#555;
+--code-bg:#fff;--ex:#E7E9EB;--note:#ffffcc;--note-edge:#ffeb3b;--try:#D9EEE1;--line:#ccc;--crimson:#DC143C}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.5 Verdana,"Segoe UI",sans-serif}
+a{color:#0b57d0}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;z-index:20;
+box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.topbar .brand{color:#fff;text-decoration:none;font:700 21px "Segoe UI",Arial,sans-serif;padding:0 18px;white-space:nowrap}
+.topbar .brand b{color:var(--green)}
+.topbar nav{display:flex;height:100%;overflow-x:auto}
+.topbar nav a{color:#fff;text-decoration:none;padding:0 16px;display:flex;align-items:center;font:15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+.topbar nav a:hover{background:#000}
+.topbar nav a.active{background:var(--green)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 14px;cursor:pointer;height:100%}
+.sidebar{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--side);overflow-y:auto;padding:12px 0 40px;z-index:10}
+.sidebar h4{margin:16px 16px 6px;font:700 17px "Segoe UI",Arial,sans-serif}
+.sidebar a{display:block;padding:3px 16px;color:#000;text-decoration:none;font-size:14px}
+.sidebar a:hover{background:#ccc}
+.sidebar a.active{background:var(--green);color:#fff}
+.sidebar .sub a{padding-left:30px;font-size:12.5px;color:#333}
+.sidebar .sub a:hover{color:#000}
+main{margin-left:240px;padding:76px 32px 60px;max-width:1080px}
+h1{font:400 42px "Segoe UI",Arial,sans-serif;margin:10px 0 0}
+.subtitle{color:var(--muted);margin:2px 0 18px;font-size:14px}
+h2{font:400 28px/1.3 "Segoe UI",Arial,sans-serif;margin:24px 0 12px}
+h2 .lo{display:inline-block;background:var(--bar);color:#fff;font:700 15px Consolas,monospace;padding:3px 9px;border-radius:4px;
+vertical-align:5px;margin-right:4px}
+h3{font:400 22px "Segoe UI",Arial,sans-serif}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--crimson);background:rgba(222,222,222,.35)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:5px;
+font:17px "Segoe UI",Arial,sans-serif}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{visibility:hidden}
+.example{position:relative;background:var(--ex);padding:16px;margin:16px 0;border-radius:4px}
+.example .ex-head{font:400 20px "Segoe UI",Arial,sans-serif;margin:0 0 10px}
+.example pre{margin:0;background:var(--code-bg);border-left:4px solid var(--green);padding:12px 14px;overflow-x:auto}
+.example pre code{color:#000;background:none;font-size:15px;line-height:1.45}
+.example.plain pre{border-left-color:#999;background:#f8f8f8}
+.copy{position:absolute;top:10px;right:10px;font:12px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;
+padding:3px 9px;cursor:pointer;opacity:.75}
+.example .ex-head + .copy{top:14px}
+.copy:hover{opacity:1}
+.jk{color:mediumblue}.js{color:brown}.jc{color:green}.jn{color:red}.jt{color:#0a7a6a}
+.note{background:var(--note);border-left:6px solid var(--note-edge);padding:4px 16px;margin:16px 0}
+.tryit{background:var(--try);padding:2px 20px 8px;margin:20px 0;border-radius:4px}
+.tryit h3{margin:14px 0 6px}
+.tryit .example{background:#c3e3cf}
+details.solution{margin:12px 0 18px}
+details.solution summary{display:inline-block;background:var(--green);color:#fff;padding:8px 18px;border-radius:5px;cursor:pointer;
+font:16px "Segoe UI",Arial,sans-serif;list-style:none;user-select:none}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::after{content:" \276F"}
+details.solution[open] summary::after{content:" \276E"}
+details.solution summary:hover{background:var(--green-dark)}
+details.solution .hide,details.solution[open] .show{display:none}
+details.solution[open] .hide{display:inline}
+.sol-body{border:1px solid var(--line);border-top:4px solid var(--green);padding:4px 18px;margin-top:10px;background:#fafafa}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.w3table{border-collapse:collapse;width:100%;border:1px solid var(--line)}
+.w3table th,.w3table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}
+.w3table th{background:var(--side)}
+.w3table tbody tr:nth-child(even){background:#f1f1f1}
+ul,ol{padding-left:26px}
+li{margin:3px 0}
+.home-hero{background:var(--bar);color:#fff;text-align:center;padding:54px 20px;margin:-20px -32px 26px}
+.home-hero h1{font-size:52px;margin:0}
+.home-hero p{font-size:19px;color:#ddd}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--side);border-radius:6px;padding:8px 20px 18px}
+.card h2{font-size:24px}
+.card ol{padding-left:20px}
+.howto{background:var(--try);padding:6px 20px;border-radius:6px;margin-top:24px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid #ddd;padding-top:12px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-100%);transition:transform .2s;width:270px;box-shadow:2px 0 8px rgba(0,0,0,.3)}
+  body.side-open .sidebar{transform:none}
+  main{margin-left:0;padding:72px 16px 50px}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  .home-hero{margin:-16px -16px 20px}
+  .home-hero h1{font-size:36px}
+  .topbar .brand{font-size:18px;padding:0 8px}
+  .topbar nav a{padding:0 10px}
+}
+@media (max-width:600px){
+  .topbar nav a.home{display:none}
+  .topbar nav a{padding:0 8px;font-size:14px}
+  .menu-btn{padding:0 10px}
+}
+@media print{
+  .topbar,.sidebar,.navbtns,.copy{display:none}
+  main{margin:0;padding:0}
+  details.solution summary{display:none}
+}
+
+.topbar nav a.active{background:var(--green-dark)}
+.example h3{margin:0 0 10px;font-size:20px}.example h3 b{font-weight:400;color:var(--muted)}
+.example p,.example ol,.example ul{margin:10px 0}
+.example .example{padding:0;margin:10px 0;background:none}
+.example .example .ex-head{font:600 13px "Segoe UI",Arial,sans-serif;color:#444;margin:10px 0 4px}
+.example .table-wrap{background:#fff}
+.out pre{background:#1f2128!important;border-left-color:#8a8f9c!important}.example.out pre code{color:#f2f2f2}
+.out.bad pre{border-left-color:#ff8a8a!important}
+.tryit,.homew{padding:2px 20px 12px;margin:20px 0;border-radius:4px}
+.homew{background:#fff4d6}.homew .example{background:#fbe6b0}.homew h3,.tryit h3{margin:14px 0 6px}
+.tryit .example,.homew .example,.sol-body .example{padding:10px}
+.sol-body .example{background:var(--ex)}
+.example .copy,.example .example .copy{top:6px;right:6px}
+.example pre{padding-right:70px}
+.flow{display:flex;flex-wrap:wrap;gap:34px;margin:18px 0}
+.flow div{flex:1 1 190px;background:#fff;border:2px solid var(--green);border-radius:6px;padding:10px 14px;position:relative}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green-dark)}
+.flow b{display:block;font-size:18px}.flow code{display:inline-block;margin:4px 0}.flow span{display:block;font-size:14px}
+@media(max-width:700px){.flow{flex-direction:column}.flow div{flex:none}.flow div:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-32px;transform:none}}
+.sidebar .soon{display:block;padding:3px 16px;font-size:14px;color:#5c6066}
+.q{border:1px solid var(--line);border-radius:6px;padding:6px 18px 14px;margin:18px 0}
+.q h3{font:600 17px/1.45 "Segoe UI",Arial,sans-serif;margin:12px 0}
+.q .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #bbb;border-radius:5px;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;color:#000}
+.q .opt:hover:enabled{background:#eef6f1}.q .opt:disabled{color:#000;cursor:default}
+.q .opt.right{background:#c9efd9;border-color:#059862}.q .opt.wrong{background:#fbd5d5;border-color:#c62828}
+.q .why{background:#f4f4f4;padding:8px 14px;border-radius:4px;margin:10px 0 0}
+.score{position:sticky;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-weight:700;z-index:5}
+.score button{margin-left:12px;font:13px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 11px;cursor:pointer}
+.sess{list-style:none;padding:0}.sess li{padding:9px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;flex-wrap:wrap}
+.sess .t{flex:1 1 220px}.sess .r{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media print{.example,.tryit,.homew{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Show lessons">&#9776;</button>
+<a class="brand" href="../index.html">AP CS <b>A</b></a><nav><a href="../index.html" class="home">Home</a><a href="../index.html#unit1" class=active>Unit 1</a><a href="../index.html#unit2">Unit 2</a><a href="../index.html#unit3">Unit 3</a><a href="../index.html#unit4">Unit 4</a></nav></header>
+<aside class="sidebar"><h4>Session 1</h4><a href="../session01/index.html">Overview</a><h4>Session 2</h4><a href="../session02/index.html">Overview</a><a href="../session02/1-5-casting-and-range.html">1.5 Casting and Range</a><a href="../session02/1-6-compound-assignment.html">1.6 Compound Assignment</a><a href="../session02/1-7-apis-and-libraries.html">1.7 APIs and Libraries</a><a href="../session02/1-8-comments.html">1.8 Comments</a><a href="../session02/1-9-method-signatures.html" class=active>1.9 Method Signatures</a><a href="../session02/1-10-calling-class-methods.html">1.10 Calling Class Methods</a><a href="../session02/1-11-math-class.html">1.11 Math Class</a><a href="../session02/quiz.html">Session 2 Quiz</a><a href="../session02/beyond-the-exam.html">Beyond the Exam</a><h4>Coming next</h4><span class="soon">3. Objects and strings</span><span class="soon">4. Making decisions</span><span class="soon">5. Compound conditions</span><span class="soon">6. Loops</span><span class="soon">7. String algorithms and nested loops</span><span class="soon">8. Writing a class</span><span class="soon">9. References, static and this</span><span class="soon">10. Data and arrays</span><span class="soon">11. Array algorithms and text files</span><span class="soon">12. ArrayList</span><span class="soon">13. 2D arrays</span><span class="soon">14. Searching and sorting</span><span class="soon">15. Recursion</span><span class="soon">16. Mock exam review</span></aside>
+<main>
+<h1>Topic 1.9: Method Signatures</h1><p class="subtitle">Session 2 · Unit 1 · Learning objectives 1.9.A, 1.9.B</p><div class="navbtns"><a class="btn" href="1-8-comments.html">&#10094; Previous</a><a class="btn" href="1-10-calling-class-methods.html">Next &#10095;</a></div><p>By the end of this page you can read the header of a method, call the method correctly and use the value it returns.</p><h2 id="what-is-a-method">What is a method?</h2><p>A <strong>method</strong> is a named block of code that runs only when it is <strong>called</strong>. You have used one since the first page: <code>println</code>.</p><p>You can use a method if you know <strong>what</strong> it does, even if you do not know <strong>how</strong> it does it. This idea is called <strong>procedural abstraction</strong>.</p><h2 id="reading-a-method-header">Reading a method header</h2>
+<div class="example"><h3><b>Example:</b> Parts of a header</h3><div class="example plain"><pre><code>public static int add(int a, int b)</code></pre></div><ul><li><code>int</code> before the name is the <strong>return type</strong>: the method gives back an <code>int</code>.</li><li><code>add</code> is the name.</li><li><code>int a, int b</code> are the <strong>parameters</strong>: variables that receive the values you send.</li></ul></div>
+<p>The <strong>method signature</strong> is the name together with the ordered list of parameter types: <code>add(int, int)</code>. The return type is not part of the signature. A method without parameters has an empty list, as in <code>reset()</code>.</p><h2 id="parameters-and-arguments">Parameters and arguments</h2><p>An <strong>argument</strong> is the value that you pass when you call the method. The arguments must match the parameters in <strong>number</strong>, <strong>order</strong> and <strong>type</strong>.</p>
+<div class="example"><h3><b>Example:</b> Calling a method</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Adding</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">int</span> add(<span class="jk">int</span> a, <span class="jk">int</span> b) {
+        <span class="jk">return</span> a + b;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jk">int</span> sum = add(<span class="jn">4</span>, <span class="jn">9</span>);
+        <span class="jt">System</span>.out.println(sum);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>13</code></pre></div><p>Here 4 is copied into <code>a</code>, and 9 is copied into <code>b</code>.</p></div>
+<p>You will learn to write your own methods in session 8. For now, focus on reading and calling them.</p><h2 id="void-and-non-void-methods">void and non-void methods</h2><div class="table-wrap"><table class="w3table"><thead><tr><th>Kind</th><th>Gives back a value?</th><th>How to call it</th></tr></thead><tbody><tr><td><code>void</code></td><td>no</td><td>as a statement on its own</td></tr><tr><td>non-void</td><td>yes, of the return type</td><td>store the value, or use it in an expression</td></tr></tbody></table></div>
+<div class="example"><h3><b>Example:</b> Both kinds</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">TwoKinds</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> greet(<span class="jt">String</span> name) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Hello, &quot;</span> + name);
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">int</span> square(<span class="jk">int</span> n) {
+        <span class="jk">return</span> n * n;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        greet(<span class="js">&quot;Can&quot;</span>);
+        <span class="jk">int</span> s = square(<span class="jn">5</span>);
+        <span class="jt">System</span>.out.println(s);
+        <span class="jt">System</span>.out.println(square(<span class="jn">3</span>) + <span class="jn">1</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>Hello, Can
+25
+10</code></pre></div></div>
+
+<div class="note"><p><strong>Common mistake.</strong> <code>square(5);</code> alone on a line compiles, but the result is thrown away. And <code>int x = greet(&quot;Can&quot;);</code> does not compile, because a <code>void</code> method gives nothing back.</p></div>
+<h2 id="arguments-are-copied">Arguments are copied</h2><p>Java uses <strong>call by value</strong>: the parameter receives a <strong>copy</strong> of the argument. Changing the parameter does not change the caller's variable.</p>
+<div class="example"><h3><b>Example:</b> The original is safe</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">CopyDemo</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> addTen(<span class="jk">int</span> n) {
+        n += <span class="jn">10</span>;
+        <span class="jt">System</span>.out.println(<span class="js">&quot;inside: &quot;</span> + n);
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jk">int</span> score = <span class="jn">5</span>;
+        addTen(score);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;outside: &quot;</span> + score);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>inside: 15
+outside: 5</code></pre></div></div>
+<h2 id="the-order-of-execution">The order of execution</h2><p>A method call interrupts the normal order. Java jumps to the method, runs it, and then comes back to the point just after the call.</p>
+<div class="example"><h3><b>Example:</b> Follow the jumps</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Jumps</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> middle() {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;B&quot;</span>);
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;A&quot;</span>);
+        middle();
+        <span class="jt">System</span>.out.println(<span class="js">&quot;C&quot;</span>);
+        middle();
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>A
+B
+C
+B</code></pre></div><p><code>middle</code> stands first in the file, but the program always starts in <code>main</code>.</p></div>
+<h2 id="overloaded-methods">Overloaded methods</h2><p>Two methods can have the same name if their signatures are different. They are <strong>overloaded</strong>. Java chooses the right one from the arguments.</p>
+<div class="example"><h3><b>Example:</b> Same name, different parameters</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Overload</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">int</span> area(<span class="jk">int</span> side) {
+        <span class="jk">return</span> side * side;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">int</span> area(<span class="jk">int</span> width, <span class="jk">int</span> height) {
+        <span class="jk">return</span> width * height;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(area(<span class="jn">4</span>));
+        <span class="jt">System</span>.out.println(area(<span class="jn">4</span>, <span class="jn">6</span>));
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>16
+24</code></pre></div><p><code>println</code> is overloaded too. That is why it accepts an <code>int</code>, a <code>double</code> or a <code>String</code>.</p></div>
+<h2 id="exercises">Exercises</h2>
+<div class="tryit"><h3>Exercise 1: Read the header</h3><p>For the header <code>public static double discount(double price, int percent)</code>, give:</p><ol><li>the name</li><li>the return type</li><li>the parameters</li><li>the signature</li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><code>discount</code></li><li><code>double</code></li><li><code>price</code>, which is a <code>double</code>, and <code>percent</code>, which is an <code>int</code></li><li><code>discount(double, int)</code></li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 2: Which calls are correct?</h3><p>The header is <code>public static double discount(double price, int percent)</code>. Which calls compile? Explain the others.</p><div class="example plain"><pre><code>1. double p = discount(80.0, 25);
+2. double p = discount(25);
+3. double p = discount(80.0, 12.5);
+4. int p = discount(80.0, 25);
+5. double p = discount(80, 25);</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><strong>Compiles.</strong></li><li><strong>Does not compile.</strong> One argument is missing.</li><li><strong>Does not compile.</strong> <code>12.5</code> is a <code>double</code>, but <code>percent</code> is an <code>int</code>.</li><li><strong>Does not compile.</strong> The method returns a <code>double</code>, which does not fit in an <code>int</code>.</li><li><strong>Compiles.</strong> Java widens the <code>int</code> 80 to <code>80.0</code>.</li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 3: Follow the program</h3><p>What does this program print?</p><div class="example plain"><pre><code>public class Follow {
+    public static int twice(int n) {
+        System.out.println(&quot;twice &quot; + n);
+        return n * 2;
+    }
+
+    public static void main(String[] args) {
+        int a = twice(3);
+        int b = twice(a) + 1;
+        System.out.println(b);
+    }
+}</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Follow</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">int</span> twice(<span class="jk">int</span> n) {
+        <span class="jt">System</span>.out.println(<span class="js">&quot;twice &quot;</span> + n);
+        <span class="jk">return</span> n * <span class="jn">2</span>;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jk">int</span> a = twice(<span class="jn">3</span>);
+        <span class="jk">int</span> b = twice(a) + <span class="jn">1</span>;
+        <span class="jt">System</span>.out.println(b);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>twice 3
+twice 6
+13</code></pre></div><p>The first call returns 6, which is stored in <code>a</code>. The second call returns 12, and 12 + 1 is 13.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 4: Overloaded or not?</h3><p>Which pairs can be in the same class?</p><ol><li><code>int f(int a)</code> and <code>int f(double a)</code></li><li><code>int g(int a)</code> and <code>double g(int b)</code></li><li><code>void h(int a, String s)</code> and <code>void h(String s, int a)</code></li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><strong>Yes.</strong> The parameter types are different.</li><li><strong>No.</strong> Both signatures are <code>g(int)</code>. A different return type or parameter name does not help.</li><li><strong>Yes.</strong> The order of the types is different: <code>h(int, String)</code> and <code>h(String, int)</code>.</li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 5: The order of arguments</h3><p>What does this program print? Then change only the call, so that it prints <code>2.5</code>.</p><div class="example plain"><pre><code>public class Divide {
+    public static double divide(double a, double b) {
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(divide(4, 10));
+    }
+}</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p>It prints <code>0.4</code>, because 4 goes to <code>a</code> and 10 goes to <code>b</code>.</p><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Divide</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">double</span> divide(<span class="jk">double</span> a, <span class="jk">double</span> b) {
+        <span class="jk">return</span> a / b;
+    }
+
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(divide(<span class="jn">10</span>, <span class="jn">4</span>));
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>2.5</code></pre></div><p>The compiler cannot notice arguments in the wrong order when their types fit. That makes this a logic error.</p></div></details></div>
+<h2 id="homework">Homework</h2>
+<div class="homew"><h3>Homework 1: Choose the right method</h3><p>A library offers these methods:</p><div class="example plain"><pre><code>void printLine(int length)
+int countWords(String text)
+double average(int a, int b)
+double average(int a, int b, int c)</code></pre></div><p>Write one correct statement for each task.</p><ol><li>Store the average of 7, 9 and 10 in a variable.</li><li>Print a line of length 20.</li><li>Print the number of words in <code>&quot;to be or not to be&quot;</code>.</li><li>Explain why <code>int m = average(7, 9);</code> does not compile.</li></ol></div>
+
+<div class="homew"><h3>Homework 2: Predict the output</h3><p>What does this program print? Write your answer before you run it.</p><div class="example plain"><pre><code>public class Trace {
+    public static int change(int x) {
+        x -= 2;
+        return x * 3;
+    }
+
+    public static void main(String[] args) {
+        int x = 6;
+        change(x);
+        System.out.println(x);
+        x = change(x);
+        System.out.println(x);
+        System.out.println(change(x) + change(4));
+    }
+}</code></pre></div></div><div class="navbtns"><a class="btn" href="1-8-comments.html">&#10094; Previous</a><a class="btn" href="1-10-calling-class-methods.html">Next &#10095;</a></div>
+<footer>AP Computer Science A · aligned to the Course and Exam Description, V.1 (Fall 2025).</footer>
+</main>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('side-open');});
+document.querySelector('main').addEventListener('click',function(){document.body.classList.remove('side-open');});
+document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('side-open');});});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').innerText;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  });
+});
+var act=document.querySelector('.sidebar a.active');if(act){act.scrollIntoView({block:'center'});}
+</script>
+</body>
+</html>

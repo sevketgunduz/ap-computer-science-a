@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.11 Math Class | AP CS A</title>
+<style>
+:root{--bar:#282A35;--green:#04AA6D;--green-dark:#059862;--side:#E7E9EB;--text:#000;--muted:#555;
+--code-bg:#fff;--ex:#E7E9EB;--note:#ffffcc;--note-edge:#ffeb3b;--try:#D9EEE1;--line:#ccc;--crimson:#DC143C}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.5 Verdana,"Segoe UI",sans-serif}
+a{color:#0b57d0}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;z-index:20;
+box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.topbar .brand{color:#fff;text-decoration:none;font:700 21px "Segoe UI",Arial,sans-serif;padding:0 18px;white-space:nowrap}
+.topbar .brand b{color:var(--green)}
+.topbar nav{display:flex;height:100%;overflow-x:auto}
+.topbar nav a{color:#fff;text-decoration:none;padding:0 16px;display:flex;align-items:center;font:15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+.topbar nav a:hover{background:#000}
+.topbar nav a.active{background:var(--green)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 14px;cursor:pointer;height:100%}
+.sidebar{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--side);overflow-y:auto;padding:12px 0 40px;z-index:10}
+.sidebar h4{margin:16px 16px 6px;font:700 17px "Segoe UI",Arial,sans-serif}
+.sidebar a{display:block;padding:3px 16px;color:#000;text-decoration:none;font-size:14px}
+.sidebar a:hover{background:#ccc}
+.sidebar a.active{background:var(--green);color:#fff}
+.sidebar .sub a{padding-left:30px;font-size:12.5px;color:#333}
+.sidebar .sub a:hover{color:#000}
+main{margin-left:240px;padding:76px 32px 60px;max-width:1080px}
+h1{font:400 42px "Segoe UI",Arial,sans-serif;margin:10px 0 0}
+.subtitle{color:var(--muted);margin:2px 0 18px;font-size:14px}
+h2{font:400 28px/1.3 "Segoe UI",Arial,sans-serif;margin:24px 0 12px}
+h2 .lo{display:inline-block;background:var(--bar);color:#fff;font:700 15px Consolas,monospace;padding:3px 9px;border-radius:4px;
+vertical-align:5px;margin-right:4px}
+h3{font:400 22px "Segoe UI",Arial,sans-serif}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--crimson);background:rgba(222,222,222,.35)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:5px;
+font:17px "Segoe UI",Arial,sans-serif}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{visibility:hidden}
+.example{position:relative;background:var(--ex);padding:16px;margin:16px 0;border-radius:4px}
+.example .ex-head{font:400 20px "Segoe UI",Arial,sans-serif;margin:0 0 10px}
+.example pre{margin:0;background:var(--code-bg);border-left:4px solid var(--green);padding:12px 14px;overflow-x:auto}
+.example pre code{color:#000;background:none;font-size:15px;line-height:1.45}
+.example.plain pre{border-left-color:#999;background:#f8f8f8}
+.copy{position:absolute;top:10px;right:10px;font:12px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;
+padding:3px 9px;cursor:pointer;opacity:.75}
+.example .ex-head + .copy{top:14px}
+.copy:hover{opacity:1}
+.jk{color:mediumblue}.js{color:brown}.jc{color:green}.jn{color:red}.jt{color:#0a7a6a}
+.note{background:var(--note);border-left:6px solid var(--note-edge);padding:4px 16px;margin:16px 0}
+.tryit{background:var(--try);padding:2px 20px 8px;margin:20px 0;border-radius:4px}
+.tryit h3{margin:14px 0 6px}
+.tryit .example{background:#c3e3cf}
+details.solution{margin:12px 0 18px}
+details.solution summary{display:inline-block;background:var(--green);color:#fff;padding:8px 18px;border-radius:5px;cursor:pointer;
+font:16px "Segoe UI",Arial,sans-serif;list-style:none;user-select:none}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::after{content:" \276F"}
+details.solution[open] summary::after{content:" \276E"}
+details.solution summary:hover{background:var(--green-dark)}
+details.solution .hide,details.solution[open] .show{display:none}
+details.solution[open] .hide{display:inline}
+.sol-body{border:1px solid var(--line);border-top:4px solid var(--green);padding:4px 18px;margin-top:10px;background:#fafafa}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.w3table{border-collapse:collapse;width:100%;border:1px solid var(--line)}
+.w3table th,.w3table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}
+.w3table th{background:var(--side)}
+.w3table tbody tr:nth-child(even){background:#f1f1f1}
+ul,ol{padding-left:26px}
+li{margin:3px 0}
+.home-hero{background:var(--bar);color:#fff;text-align:center;padding:54px 20px;margin:-20px -32px 26px}
+.home-hero h1{font-size:52px;margin:0}
+.home-hero p{font-size:19px;color:#ddd}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--side);border-radius:6px;padding:8px 20px 18px}
+.card h2{font-size:24px}
+.card ol{padding-left:20px}
+.howto{background:var(--try);padding:6px 20px;border-radius:6px;margin-top:24px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid #ddd;padding-top:12px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-100%);transition:transform .2s;width:270px;box-shadow:2px 0 8px rgba(0,0,0,.3)}
+  body.side-open .sidebar{transform:none}
+  main{margin-left:0;padding:72px 16px 50px}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  .home-hero{margin:-16px -16px 20px}
+  .home-hero h1{font-size:36px}
+  .topbar .brand{font-size:18px;padding:0 8px}
+  .topbar nav a{padding:0 10px}
+}
+@media (max-width:600px){
+  .topbar nav a.home{display:none}
+  .topbar nav a{padding:0 8px;font-size:14px}
+  .menu-btn{padding:0 10px}
+}
+@media print{
+  .topbar,.sidebar,.navbtns,.copy{display:none}
+  main{margin:0;padding:0}
+  details.solution summary{display:none}
+}
+
+.topbar nav a.active{background:var(--green-dark)}
+.example h3{margin:0 0 10px;font-size:20px}.example h3 b{font-weight:400;color:var(--muted)}
+.example p,.example ol,.example ul{margin:10px 0}
+.example .example{padding:0;margin:10px 0;background:none}
+.example .example .ex-head{font:600 13px "Segoe UI",Arial,sans-serif;color:#444;margin:10px 0 4px}
+.example .table-wrap{background:#fff}
+.out pre{background:#1f2128!important;border-left-color:#8a8f9c!important}.example.out pre code{color:#f2f2f2}
+.out.bad pre{border-left-color:#ff8a8a!important}
+.tryit,.homew{padding:2px 20px 12px;margin:20px 0;border-radius:4px}
+.homew{background:#fff4d6}.homew .example{background:#fbe6b0}.homew h3,.tryit h3{margin:14px 0 6px}
+.tryit .example,.homew .example,.sol-body .example{padding:10px}
+.sol-body .example{background:var(--ex)}
+.example .copy,.example .example .copy{top:6px;right:6px}
+.example pre{padding-right:70px}
+.flow{display:flex;flex-wrap:wrap;gap:34px;margin:18px 0}
+.flow div{flex:1 1 190px;background:#fff;border:2px solid var(--green);border-radius:6px;padding:10px 14px;position:relative}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green-dark)}
+.flow b{display:block;font-size:18px}.flow code{display:inline-block;margin:4px 0}.flow span{display:block;font-size:14px}
+@media(max-width:700px){.flow{flex-direction:column}.flow div{flex:none}.flow div:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-32px;transform:none}}
+.sidebar .soon{display:block;padding:3px 16px;font-size:14px;color:#5c6066}
+.q{border:1px solid var(--line);border-radius:6px;padding:6px 18px 14px;margin:18px 0}
+.q h3{font:600 17px/1.45 "Segoe UI",Arial,sans-serif;margin:12px 0}
+.q .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #bbb;border-radius:5px;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;color:#000}
+.q .opt:hover:enabled{background:#eef6f1}.q .opt:disabled{color:#000;cursor:default}
+.q .opt.right{background:#c9efd9;border-color:#059862}.q .opt.wrong{background:#fbd5d5;border-color:#c62828}
+.q .why{background:#f4f4f4;padding:8px 14px;border-radius:4px;margin:10px 0 0}
+.score{position:sticky;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-weight:700;z-index:5}
+.score button{margin-left:12px;font:13px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 11px;cursor:pointer}
+.sess{list-style:none;padding:0}.sess li{padding:9px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;flex-wrap:wrap}
+.sess .t{flex:1 1 220px}.sess .r{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media print{.example,.tryit,.homew{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Show lessons">&#9776;</button>
+<a class="brand" href="../index.html">AP CS <b>A</b></a><nav><a href="../index.html" class="home">Home</a><a href="../index.html#unit1" class=active>Unit 1</a><a href="../index.html#unit2">Unit 2</a><a href="../index.html#unit3">Unit 3</a><a href="../index.html#unit4">Unit 4</a></nav></header>
+<aside class="sidebar"><h4>Session 1</h4><a href="../session01/index.html">Overview</a><h4>Session 2</h4><a href="../session02/index.html">Overview</a><a href="../session02/1-5-casting-and-range.html">1.5 Casting and Range</a><a href="../session02/1-6-compound-assignment.html">1.6 Compound Assignment</a><a href="../session02/1-7-apis-and-libraries.html">1.7 APIs and Libraries</a><a href="../session02/1-8-comments.html">1.8 Comments</a><a href="../session02/1-9-method-signatures.html">1.9 Method Signatures</a><a href="../session02/1-10-calling-class-methods.html">1.10 Calling Class Methods</a><a href="../session02/1-11-math-class.html" class=active>1.11 Math Class</a><a href="../session02/quiz.html">Session 2 Quiz</a><a href="../session02/beyond-the-exam.html">Beyond the Exam</a><h4>Coming next</h4><span class="soon">3. Objects and strings</span><span class="soon">4. Making decisions</span><span class="soon">5. Compound conditions</span><span class="soon">6. Loops</span><span class="soon">7. String algorithms and nested loops</span><span class="soon">8. Writing a class</span><span class="soon">9. References, static and this</span><span class="soon">10. Data and arrays</span><span class="soon">11. Array algorithms and text files</span><span class="soon">12. ArrayList</span><span class="soon">13. 2D arrays</span><span class="soon">14. Searching and sorting</span><span class="soon">15. Recursion</span><span class="soon">16. Mock exam review</span></aside>
+<main>
+<h1>Topic 1.11: Math Class</h1><p class="subtitle">Session 2 · Unit 1 · Learning objective 1.11.A</p><div class="navbtns"><a class="btn" href="1-10-calling-class-methods.html">&#10094; Previous</a><a class="btn" href="quiz.html">Next &#10095;</a></div><p>By the end of this page you can use the <code>Math</code> methods from the Java Quick Reference and create random numbers in any range.</p><h2 id="the-methods-you-need">The methods you need</h2><p>The <code>Math</code> class is in the <code>java.lang</code> package, so it needs no <code>import</code>. It contains only class methods. These are the ones in the Java Quick Reference:</p><div class="table-wrap"><table class="w3table"><thead><tr><th>Method</th><th>Returns</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>Math.abs(int x)</code></td><td>the absolute value, as an <code>int</code></td><td><code>Math.abs(-5)</code></td><td><code>5</code></td></tr><tr><td><code>Math.abs(double x)</code></td><td>the absolute value, as a <code>double</code></td><td><code>Math.abs(-2.5)</code></td><td><code>2.5</code></td></tr><tr><td><code>Math.pow(double base, double exponent)</code></td><td>base to the power of exponent</td><td><code>Math.pow(2, 3)</code></td><td><code>8.0</code></td></tr><tr><td><code>Math.sqrt(double x)</code></td><td>the square root</td><td><code>Math.sqrt(49)</code></td><td><code>7.0</code></td></tr><tr><td><code>Math.random()</code></td><td>a random <code>double</code> from 0.0 up to, but not including, 1.0</td><td><code>Math.random()</code></td><td><code>0.4172...</code></td></tr></tbody></table></div>
+<div class="example"><h3><b>Example:</b> Pythagoras</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">double</span> a = <span class="jn">3</span>;
+<span class="jk">double</span> b = <span class="jn">4</span>;
+<span class="jk">double</span> c = <span class="jt">Math</span>.sqrt(<span class="jt">Math</span>.pow(a, <span class="jn">2</span>) + <span class="jt">Math</span>.pow(b, <span class="jn">2</span>));
+<span class="jt">System</span>.out.println(c);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>5.0</code></pre></div></div>
+
+<div class="note"><p><strong>Common mistake.</strong> <code>Math.pow</code> and <code>Math.sqrt</code> always return a <code>double</code>. So <code>int n = Math.pow(2, 3);</code> does not compile. Write <code>int n = (int) Math.pow(2, 3);</code>. And <code>2 ^ 3</code> does not mean "2 to the power of 3" in Java.</p></div>
+<h2 id="random-numbers">Random numbers</h2><p><code>Math.random()</code> gives a different <code>double</code> each time. The value can be 0.0, but it is always <strong>less than</strong> 1.0.</p>
+<div class="example"><h3><b>Example:</b> Three random values</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Math</span>.random());
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.random());
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.random());</code></pre></div><div class="example plain out"><div class="ex-head">Output (yours will be different)</div><pre><code>0.7313094052877415
+0.0925541068834071
+0.5581730419605327</code></pre></div></div>
+<h2 id="random-integers-in-a-range">Random integers in a range</h2><p>Build the formula step by step. The goal here is a dice roll, from 1 to 6.</p><div class="table-wrap"><table class="w3table"><thead><tr><th>Expression</th><th>Possible values</th></tr></thead><tbody><tr><td><code>Math.random()</code></td><td>0.0 up to, not including, 1.0</td></tr><tr><td><code>Math.random() * 6</code></td><td>0.0 up to, not including, 6.0</td></tr><tr><td><code>(int) (Math.random() * 6)</code></td><td>0, 1, 2, 3, 4, 5</td></tr><tr><td><code>(int) (Math.random() * 6) + 1</code></td><td>1, 2, 3, 4, 5, 6</td></tr></tbody></table></div><p>The general formula for an integer from <code>min</code> to <code>max</code>, both included, is:</p><div class="example plain"><pre><code>(int) (Math.random() * (max - min + 1)) + min</code></pre></div><p><code>max - min + 1</code> is <strong>how many</strong> different values you want. <code>min</code> is where they start.</p>
+<div class="example"><h3><b>Example:</b> A random age from 13 to 19</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> age = (<span class="jk">int</span>) (<span class="jt">Math</span>.random() * (<span class="jn">19</span> - <span class="jn">13</span> + <span class="jn">1</span>)) + <span class="jn">13</span>;
+<span class="jt">System</span>.out.println(age);</code></pre></div><div class="example plain out"><div class="ex-head">Output (yours will be different)</div><pre><code>16</code></pre></div><p>There are 7 possible values, so the code multiplies by 7 and then adds 13.</p></div>
+
+<div class="note"><p><strong>Common mistake.</strong> <code>(int) Math.random() * 6</code> is always 0. The cast happens first and cuts every value to 0. Put parentheses around the whole multiplication.</p></div>
+<p>For a random <code>double</code>, leave out the cast: <code>Math.random() * 5 + 10</code> gives a value from 10.0 up to, but not including, 15.0.</p><h2 id="exercises">Exercises</h2>
+<div class="tryit"><h3>Exercise 1: Predict the results</h3><div class="example plain"><pre><code>System.out.println(Math.abs(3 - 10));
+System.out.println(Math.pow(5, 2));
+System.out.println(Math.sqrt(16) + 1);
+System.out.println((int) Math.sqrt(20));
+System.out.println(Math.abs(-4.0));</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Math</span>.abs(<span class="jn">3</span> - <span class="jn">10</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.pow(<span class="jn">5</span>, <span class="jn">2</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.sqrt(<span class="jn">16</span>) + <span class="jn">1</span>);
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) <span class="jt">Math</span>.sqrt(<span class="jn">20</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.abs(-<span class="jn">4.0</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>7
+25.0
+5.0
+4
+4.0</code></pre></div><p>The square root of 20 is about 4.47, and the cast cuts it to 4.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 2: Which values are possible?</h3><p>Give the smallest and largest possible value of each expression.</p><ol><li><code>(int) (Math.random() * 10)</code></li><li><code>(int) (Math.random() * 10) + 5</code></li><li><code>(int) (Math.random() * 3) * 10</code></li><li><code>(int) (Math.random() * 21) - 10</code></li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li>From 0 to 9.</li><li>From 5 to 14.</li><li>The values are 0, 10 and 20. The multiplication comes after the cast.</li><li>From -10 to 10.</li></ol></div></details></div>
+
+<div class="tryit"><h3>Exercise 3: Write the expression</h3><p>Write an expression for a random integer in each range, both ends included.</p><ol><li>from 0 to 99</li><li>from 1 to 49</li><li>from 50 to 60</li><li>from -5 to 5</li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><code>(int) (Math.random() * 100)</code></li><li><code>(int) (Math.random() * 49) + 1</code></li><li><code>(int) (Math.random() * 11) + 50</code></li><li><code>(int) (Math.random() * 11) - 5</code></li></ol><p>For numbers 3 and 4, count the values: 60 - 50 + 1 is 11, and 5 - (-5) + 1 is also 11.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 4: Find the bug</h3><p>A student wants a random integer from 1 to 10. Explain what each version really does.</p><ol><li><code>(int) (Math.random() * 10)</code></li><li><code>(int) Math.random() * 10 + 1</code></li><li><code>(int) (Math.random() * 11) + 1</code></li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li>It gives 0 to 9. The <code>+ 1</code> is missing.</li><li>It always gives 1. The cast turns the random number into 0, then <code>0 * 10 + 1</code> is 1.</li><li>It gives 1 to 11, because 11 values are possible.</li></ol><p>The correct version is <code>(int) (Math.random() * 10) + 1</code>.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 5: Temperature difference</h3><p>The temperature is -4.5 degrees in Erzurum and 11.0 degrees in Antalya. Write a program that prints the difference as a positive number. It must also work if you exchange the two values.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Difference</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jk">double</span> erzurum = -<span class="jn">4.5</span>;
+        <span class="jk">double</span> antalya = <span class="jn">11.0</span>;
+        <span class="jt">System</span>.out.println(<span class="jt">Math</span>.abs(erzurum - antalya));
+        <span class="jt">System</span>.out.println(<span class="jt">Math</span>.abs(antalya - erzurum));
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>15.5
+15.5</code></pre></div></div></details></div>
+
+<div class="tryit"><h3>Exercise 6: Area to side</h3><p>A square garden has an area of 156.25 square metres. Print the length of one side and the length of a fence around the whole garden.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Garden</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jk">double</span> area = <span class="jn">156.25</span>;
+        <span class="jk">double</span> side = <span class="jt">Math</span>.sqrt(area);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Side: &quot;</span> + side);
+        <span class="jt">System</span>.out.println(<span class="js">&quot;Fence: &quot;</span> + <span class="jn">4</span> * side);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>Side: 12.5
+Fence: 50.0</code></pre></div></div></details></div>
+<h2 id="homework">Homework</h2>
+<div class="homew"><h3>Homework 1: distance</h3><p>Open <code>ObjectsExercises.java</code> and complete the method <code>distance</code>. The distance between two points is the square root of the sum of the squared differences of <code>x</code> and <code>y</code>. The tests for this method should turn green.</p></div>
+
+<div class="homew"><h3>Homework 2: Lottery ticket</h3><p>Write a program called <code>Lottery</code> that prints three random integers from 1 to 49 and one random bonus number from 10 to 20. Run it five times. Did you ever see a repeated number in one ticket? Explain why that can happen.</p></div><div class="navbtns"><a class="btn" href="1-10-calling-class-methods.html">&#10094; Previous</a><a class="btn" href="quiz.html">Next &#10095;</a></div>
+<footer>AP Computer Science A · aligned to the Course and Exam Description, V.1 (Fall 2025).</footer>
+</main>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('side-open');});
+document.querySelector('main').addEventListener('click',function(){document.body.classList.remove('side-open');});
+document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('side-open');});});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').innerText;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  });
+});
+var act=document.querySelector('.sidebar a.active');if(act){act.scrollIntoView({block:'center'});}
+</script>
+</body>
+</html>

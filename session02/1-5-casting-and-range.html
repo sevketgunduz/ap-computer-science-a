@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.5 Casting and Range | AP CS A</title>
+<style>
+:root{--bar:#282A35;--green:#04AA6D;--green-dark:#059862;--side:#E7E9EB;--text:#000;--muted:#555;
+--code-bg:#fff;--ex:#E7E9EB;--note:#ffffcc;--note-edge:#ffeb3b;--try:#D9EEE1;--line:#ccc;--crimson:#DC143C}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.5 Verdana,"Segoe UI",sans-serif}
+a{color:#0b57d0}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;z-index:20;
+box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.topbar .brand{color:#fff;text-decoration:none;font:700 21px "Segoe UI",Arial,sans-serif;padding:0 18px;white-space:nowrap}
+.topbar .brand b{color:var(--green)}
+.topbar nav{display:flex;height:100%;overflow-x:auto}
+.topbar nav a{color:#fff;text-decoration:none;padding:0 16px;display:flex;align-items:center;font:15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+.topbar nav a:hover{background:#000}
+.topbar nav a.active{background:var(--green)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 14px;cursor:pointer;height:100%}
+.sidebar{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--side);overflow-y:auto;padding:12px 0 40px;z-index:10}
+.sidebar h4{margin:16px 16px 6px;font:700 17px "Segoe UI",Arial,sans-serif}
+.sidebar a{display:block;padding:3px 16px;color:#000;text-decoration:none;font-size:14px}
+.sidebar a:hover{background:#ccc}
+.sidebar a.active{background:var(--green);color:#fff}
+.sidebar .sub a{padding-left:30px;font-size:12.5px;color:#333}
+.sidebar .sub a:hover{color:#000}
+main{margin-left:240px;padding:76px 32px 60px;max-width:1080px}
+h1{font:400 42px "Segoe UI",Arial,sans-serif;margin:10px 0 0}
+.subtitle{color:var(--muted);margin:2px 0 18px;font-size:14px}
+h2{font:400 28px/1.3 "Segoe UI",Arial,sans-serif;margin:24px 0 12px}
+h2 .lo{display:inline-block;background:var(--bar);color:#fff;font:700 15px Consolas,monospace;padding:3px 9px;border-radius:4px;
+vertical-align:5px;margin-right:4px}
+h3{font:400 22px "Segoe UI",Arial,sans-serif}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--crimson);background:rgba(222,222,222,.35)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:5px;
+font:17px "Segoe UI",Arial,sans-serif}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{visibility:hidden}
+.example{position:relative;background:var(--ex);padding:16px;margin:16px 0;border-radius:4px}
+.example .ex-head{font:400 20px "Segoe UI",Arial,sans-serif;margin:0 0 10px}
+.example pre{margin:0;background:var(--code-bg);border-left:4px solid var(--green);padding:12px 14px;overflow-x:auto}
+.example pre code{color:#000;background:none;font-size:15px;line-height:1.45}
+.example.plain pre{border-left-color:#999;background:#f8f8f8}
+.copy{position:absolute;top:10px;right:10px;font:12px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;
+padding:3px 9px;cursor:pointer;opacity:.75}
+.example .ex-head + .copy{top:14px}
+.copy:hover{opacity:1}
+.jk{color:mediumblue}.js{color:brown}.jc{color:green}.jn{color:red}.jt{color:#0a7a6a}
+.note{background:var(--note);border-left:6px solid var(--note-edge);padding:4px 16px;margin:16px 0}
+.tryit{background:var(--try);padding:2px 20px 8px;margin:20px 0;border-radius:4px}
+.tryit h3{margin:14px 0 6px}
+.tryit .example{background:#c3e3cf}
+details.solution{margin:12px 0 18px}
+details.solution summary{display:inline-block;background:var(--green);color:#fff;padding:8px 18px;border-radius:5px;cursor:pointer;
+font:16px "Segoe UI",Arial,sans-serif;list-style:none;user-select:none}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::after{content:" \276F"}
+details.solution[open] summary::after{content:" \276E"}
+details.solution summary:hover{background:var(--green-dark)}
+details.solution .hide,details.solution[open] .show{display:none}
+details.solution[open] .hide{display:inline}
+.sol-body{border:1px solid var(--line);border-top:4px solid var(--green);padding:4px 18px;margin-top:10px;background:#fafafa}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.w3table{border-collapse:collapse;width:100%;border:1px solid var(--line)}
+.w3table th,.w3table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}
+.w3table th{background:var(--side)}
+.w3table tbody tr:nth-child(even){background:#f1f1f1}
+ul,ol{padding-left:26px}
+li{margin:3px 0}
+.home-hero{background:var(--bar);color:#fff;text-align:center;padding:54px 20px;margin:-20px -32px 26px}
+.home-hero h1{font-size:52px;margin:0}
+.home-hero p{font-size:19px;color:#ddd}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--side);border-radius:6px;padding:8px 20px 18px}
+.card h2{font-size:24px}
+.card ol{padding-left:20px}
+.howto{background:var(--try);padding:6px 20px;border-radius:6px;margin-top:24px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid #ddd;padding-top:12px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-100%);transition:transform .2s;width:270px;box-shadow:2px 0 8px rgba(0,0,0,.3)}
+  body.side-open .sidebar{transform:none}
+  main{margin-left:0;padding:72px 16px 50px}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  .home-hero{margin:-16px -16px 20px}
+  .home-hero h1{font-size:36px}
+  .topbar .brand{font-size:18px;padding:0 8px}
+  .topbar nav a{padding:0 10px}
+}
+@media (max-width:600px){
+  .topbar nav a.home{display:none}
+  .topbar nav a{padding:0 8px;font-size:14px}
+  .menu-btn{padding:0 10px}
+}
+@media print{
+  .topbar,.sidebar,.navbtns,.copy{display:none}
+  main{margin:0;padding:0}
+  details.solution summary{display:none}
+}
+
+.topbar nav a.active{background:var(--green-dark)}
+.example h3{margin:0 0 10px;font-size:20px}.example h3 b{font-weight:400;color:var(--muted)}
+.example p,.example ol,.example ul{margin:10px 0}
+.example .example{padding:0;margin:10px 0;background:none}
+.example .example .ex-head{font:600 13px "Segoe UI",Arial,sans-serif;color:#444;margin:10px 0 4px}
+.example .table-wrap{background:#fff}
+.out pre{background:#1f2128!important;border-left-color:#8a8f9c!important}.example.out pre code{color:#f2f2f2}
+.out.bad pre{border-left-color:#ff8a8a!important}
+.tryit,.homew{padding:2px 20px 12px;margin:20px 0;border-radius:4px}
+.homew{background:#fff4d6}.homew .example{background:#fbe6b0}.homew h3,.tryit h3{margin:14px 0 6px}
+.tryit .example,.homew .example,.sol-body .example{padding:10px}
+.sol-body .example{background:var(--ex)}
+.example .copy,.example .example .copy{top:6px;right:6px}
+.example pre{padding-right:70px}
+.flow{display:flex;flex-wrap:wrap;gap:34px;margin:18px 0}
+.flow div{flex:1 1 190px;background:#fff;border:2px solid var(--green);border-radius:6px;padding:10px 14px;position:relative}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green-dark)}
+.flow b{display:block;font-size:18px}.flow code{display:inline-block;margin:4px 0}.flow span{display:block;font-size:14px}
+@media(max-width:700px){.flow{flex-direction:column}.flow div{flex:none}.flow div:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-32px;transform:none}}
+.sidebar .soon{display:block;padding:3px 16px;font-size:14px;color:#5c6066}
+.q{border:1px solid var(--line);border-radius:6px;padding:6px 18px 14px;margin:18px 0}
+.q h3{font:600 17px/1.45 "Segoe UI",Arial,sans-serif;margin:12px 0}
+.q .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #bbb;border-radius:5px;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;color:#000}
+.q .opt:hover:enabled{background:#eef6f1}.q .opt:disabled{color:#000;cursor:default}
+.q .opt.right{background:#c9efd9;border-color:#059862}.q .opt.wrong{background:#fbd5d5;border-color:#c62828}
+.q .why{background:#f4f4f4;padding:8px 14px;border-radius:4px;margin:10px 0 0}
+.score{position:sticky;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-weight:700;z-index:5}
+.score button{margin-left:12px;font:13px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 11px;cursor:pointer}
+.sess{list-style:none;padding:0}.sess li{padding:9px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;flex-wrap:wrap}
+.sess .t{flex:1 1 220px}.sess .r{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media print{.example,.tryit,.homew{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Show lessons">&#9776;</button>
+<a class="brand" href="../index.html">AP CS <b>A</b></a><nav><a href="../index.html" class="home">Home</a><a href="../index.html#unit1" class=active>Unit 1</a><a href="../index.html#unit2">Unit 2</a><a href="../index.html#unit3">Unit 3</a><a href="../index.html#unit4">Unit 4</a></nav></header>
+<aside class="sidebar"><h4>Session 1</h4><a href="../session01/index.html">Overview</a><h4>Session 2</h4><a href="../session02/index.html">Overview</a><a href="../session02/1-5-casting-and-range.html" class=active>1.5 Casting and Range</a><a href="../session02/1-6-compound-assignment.html">1.6 Compound Assignment</a><a href="../session02/1-7-apis-and-libraries.html">1.7 APIs and Libraries</a><a href="../session02/1-8-comments.html">1.8 Comments</a><a href="../session02/1-9-method-signatures.html">1.9 Method Signatures</a><a href="../session02/1-10-calling-class-methods.html">1.10 Calling Class Methods</a><a href="../session02/1-11-math-class.html">1.11 Math Class</a><a href="../session02/quiz.html">Session 2 Quiz</a><a href="../session02/beyond-the-exam.html">Beyond the Exam</a><h4>Coming next</h4><span class="soon">3. Objects and strings</span><span class="soon">4. Making decisions</span><span class="soon">5. Compound conditions</span><span class="soon">6. Loops</span><span class="soon">7. String algorithms and nested loops</span><span class="soon">8. Writing a class</span><span class="soon">9. References, static and this</span><span class="soon">10. Data and arrays</span><span class="soon">11. Array algorithms and text files</span><span class="soon">12. ArrayList</span><span class="soon">13. 2D arrays</span><span class="soon">14. Searching and sorting</span><span class="soon">15. Recursion</span><span class="soon">16. Mock exam review</span></aside>
+<main>
+<h1>Topic 1.5: Casting and Range of Variables</h1><p class="subtitle">Session 2 · Unit 1 · Learning objectives 1.5.A, 1.5.B, 1.5.C</p><div class="navbtns"><a class="btn" href="index.html">&#10094; Previous</a><a class="btn" href="1-6-compound-assignment.html">Next &#10095;</a></div><p>By the end of this page you can change a value from one number type to another, round a number, and explain why a calculation can give an unexpected result.</p><h2 id="casting">Casting</h2><p>A <strong>cast</strong> changes a value to another type. Write the type in parentheses before the value: <code>(int)</code> or <code>(double)</code>.</p>
+<div class="example"><h3><b>Example:</b> Two casts</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println((<span class="jk">int</span>) <span class="jn">3.99</span>);
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) -<span class="jn">3.99</span>);
+<span class="jt">System</span>.out.println((<span class="jk">double</span>) <span class="jn">7</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>3
+-3
+7.0</code></pre></div><p>Casting a <code>double</code> to <code>int</code> cuts off the decimal part. It does not round.</p></div>
+<p>A cast does not change the variable itself. After <code>int n = (int) price;</code>, the variable <code>price</code> still holds its decimal value.</p><h2 id="where-you-put-the-cast-matters">Where you put the cast matters</h2><p>A cast is done <strong>before</strong> <code>*</code>, <code>/</code>, <code>%</code>, <code>+</code> and <code>-</code>. It applies only to the value right after it.</p>
+<div class="example"><h3><b>Example:</b> Same numbers, different answers</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> total = <span class="jn">7</span>;
+<span class="jk">int</span> people = <span class="jn">2</span>;
+<span class="jt">System</span>.out.println(total / people);
+<span class="jt">System</span>.out.println((<span class="jk">double</span>) total / people);
+<span class="jt">System</span>.out.println((<span class="jk">double</span>) (total / people));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>3
+3.5
+3.0</code></pre></div><ul><li>Line 2 changes <code>total</code> to 7.0 first, so the division keeps its decimal part.</li><li>Line 3 divides the two <code>int</code> values first. The <code>.5</code> is already lost when the cast happens.</li></ul></div>
+<h2 id="automatic-widening">Automatic widening</h2><p>Java changes an <code>int</code> to a <code>double</code> by itself when it needs to. This is called <strong>widening</strong>.</p>
+<div class="example"><h3><b>Example:</b> No cast needed</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">double</span> d = <span class="jn">5</span>;
+<span class="jt">System</span>.out.println(d);
+<span class="jt">System</span>.out.println(<span class="jn">5</span> + <span class="jn">2.5</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>5.0
+7.5</code></pre></div></div>
+<p>The other direction can lose information, so Java makes you write the cast: <code>int n = (int) 7.5;</code>.</p><h2 id="rounding-to-the-nearest-integer">Rounding to the nearest integer</h2><p>Add 0.5, then cast to <code>int</code>. For negative numbers, subtract 0.5.</p>
+<div class="example"><h3><b>Example:</b> Rounding</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">double</span> a = <span class="jn">3.4</span>;
+<span class="jk">double</span> b = <span class="jn">3.6</span>;
+<span class="jk">double</span> c = -<span class="jn">3.6</span>;
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) (a + <span class="jn">0.5</span>));
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) (b + <span class="jn">0.5</span>));
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) (c - <span class="jn">0.5</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>3
+4
+-4</code></pre></div></div>
+
+<div class="note"><p><strong>Common mistake.</strong> <code>(int) a + 0.5</code> casts first and adds later, so it gives <code>3.5</code>. The parentheses around <code>a + 0.5</code> are needed.</p></div>
+<h2 id="the-range-of-int">The range of int</h2><p>An <code>int</code> uses 4 bytes of memory, so it cannot hold every whole number. Java has names for the two limits.</p>
+<div class="example"><h3><b>Example:</b> The limits</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Integer</span>.<span class="jt">MAX_VALUE</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.<span class="jt">MIN_VALUE</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.<span class="jt">MAX_VALUE</span> + <span class="jn">1</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>2147483647
+-2147483648
+-2147483648</code></pre></div></div>
+<p>In line 3 the correct answer does not fit. This is <strong>integer overflow</strong>. Java gives no error message. The result is still an <code>int</code>, but not the value you expect.</p><h2 id="round-off-error">Round-off error</h2><p>A <code>double</code> also has limited memory. Many decimal numbers, such as 0.1, cannot be stored exactly, so a small <strong>round-off error</strong> can appear.</p>
+<div class="example"><h3><b>Example:</b> A surprising sum</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jn">0.1</span> + <span class="jn">0.2</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>0.30000000000000004</code></pre></div></div>
+<p>To avoid round-off errors, use <code>int</code> values where you can. For example, store money as a whole number of kuruş or cents.</p><h2 id="exercises">Exercises</h2>
+<div class="tryit"><h3>Exercise 1: Predict the casts</h3><p>Write down each result, then run the code.</p><div class="example plain"><pre><code>System.out.println((int) 9.7);
+System.out.println((int) 9.7 + 0.5);
+System.out.println((int) (9.7 + 0.5));
+System.out.println((double) 5 / 2);
+System.out.println((double) (5 / 2));</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println((<span class="jk">int</span>) <span class="jn">9.7</span>);
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) <span class="jn">9.7</span> + <span class="jn">0.5</span>);
+<span class="jt">System</span>.out.println((<span class="jk">int</span>) (<span class="jn">9.7</span> + <span class="jn">0.5</span>));
+<span class="jt">System</span>.out.println((<span class="jk">double</span>) <span class="jn">5</span> / <span class="jn">2</span>);
+<span class="jt">System</span>.out.println((<span class="jk">double</span>) (<span class="jn">5</span> / <span class="jn">2</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>9
+9.5
+10
+2.5
+2.0</code></pre></div></div></details></div>
+
+<div class="tryit"><h3>Exercise 2: Fix the percentage</h3><p>A student scores 17 out of 20. This code prints <code>0.0</code>. Explain why, and fix it with one cast.</p><div class="example plain"><pre><code>int score = 17;
+int max = 20;
+double percent = score / max * 100;
+System.out.println(percent);</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p><code>17 / 20</code> uses two <code>int</code> values, so it is 0. Then <code>0 * 100</code> is 0, which is stored as <code>0.0</code>.</p><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> score = <span class="jn">17</span>;
+<span class="jk">int</span> max = <span class="jn">20</span>;
+<span class="jk">double</span> percent = (<span class="jk">double</span>) score / max * <span class="jn">100</span>;
+<span class="jt">System</span>.out.println(percent);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>85.0</code></pre></div></div></details></div>
+
+<div class="tryit"><h3>Exercise 3: Lira and kuruş</h3><p>The variable <code>price</code> holds <code>49.75</code>. Print the whole lira and the kuruş as two <code>int</code> values.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">double</span> price = <span class="jn">49.75</span>;
+<span class="jk">int</span> lira = (<span class="jk">int</span>) price;
+<span class="jk">int</span> kurus = (<span class="jk">int</span>) ((price - lira) * <span class="jn">100</span> + <span class="jn">0.5</span>);
+<span class="jt">System</span>.out.println(lira + <span class="js">&quot; lira &quot;</span> + kurus + <span class="js">&quot; kurus&quot;</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>49 lira 75 kurus</code></pre></div><p>The <code>+ 0.5</code> rounds the kuruş. Without it, a small round-off error could give a result that is 1 too low for some prices.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 4: Will it overflow?</h3><p>Which of these calculations are outside the range of <code>int</code>? The largest <code>int</code> is 2,147,483,647.</p><ol><li><code>50000 * 40000</code></li><li><code>50000 * 50000</code></li><li><code>Integer.MIN_VALUE - 1</code></li><li><code>Integer.MAX_VALUE - 1</code></li></ol><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><ol><li><strong>Fits.</strong> The answer is 2,000,000,000.</li><li><strong>Overflows.</strong> The correct answer is 2,500,000,000.</li><li><strong>Overflows.</strong> There is no smaller <code>int</code>.</li><li><strong>Fits.</strong> The answer is 2,147,483,646.</li></ol><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jn">50000</span> * <span class="jn">40000</span>);
+<span class="jt">System</span>.out.println(<span class="jn">50000</span> * <span class="jn">50000</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.<span class="jt">MIN_VALUE</span> - <span class="jn">1</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.<span class="jt">MAX_VALUE</span> - <span class="jn">1</span>);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>2000000000
+-1794967296
+2147483647
+2147483646</code></pre></div></div></details></div>
+
+<div class="tryit"><h3>Exercise 5: Round to one decimal place</h3><p>The variable <code>average</code> holds <code>7.4666</code>. Print it rounded to one decimal place. Hint: multiply by 10, round, then divide.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">double</span> average = <span class="jn">7.4666</span>;
+<span class="jk">double</span> rounded = (<span class="jk">int</span>) (average * <span class="jn">10</span> + <span class="jn">0.5</span>) / <span class="jn">10.0</span>;
+<span class="jt">System</span>.out.println(rounded);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>7.5</code></pre></div><p><code>average * 10 + 0.5</code> is about 75.17, and the cast makes it 75. Dividing by <code>10.0</code>, not <code>10</code>, keeps the decimal part.</p></div></details></div>
+<h2 id="homework">Homework</h2>
+<div class="homew"><h3>Homework 1: averageOf and roundPositive</h3><p>Open <code>PrimitivesExercises.java</code> and complete <code>averageOf</code> and <code>roundPositive</code>. As in session 1, replace the <code>throw</code> line with <code>return</code> and your expression. The tests for both methods should turn green.</p></div>
+
+<div class="homew"><h3>Homework 2: Explain the results</h3><p>For each line, write the result and one sentence that explains it.</p><div class="example plain"><pre><code>System.out.println((int) 12.99 / 5);
+System.out.println(12.99 / 5 &gt; 2);
+System.out.println((int) (12.0 / 5));
+System.out.println(1 / 3 + 1 / 3 + 1 / 3);
+System.out.println(Integer.MAX_VALUE + 2);</code></pre></div><p>Line 2 compares two numbers. Its result is <code>true</code> or <code>false</code>.</p></div><div class="navbtns"><a class="btn" href="index.html">&#10094; Previous</a><a class="btn" href="1-6-compound-assignment.html">Next &#10095;</a></div>
+<footer>AP Computer Science A · aligned to the Course and Exam Description, V.1 (Fall 2025).</footer>
+</main>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('side-open');});
+document.querySelector('main').addEventListener('click',function(){document.body.classList.remove('side-open');});
+document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('side-open');});});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').innerText;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  });
+});
+var act=document.querySelector('.sidebar a.active');if(act){act.scrollIntoView({block:'center'});}
+</script>
+</body>
+</html>

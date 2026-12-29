@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Exam | AP CS A</title>
+<style>
+:root{--bar:#282A35;--green:#04AA6D;--green-dark:#059862;--side:#E7E9EB;--text:#000;--muted:#555;
+--code-bg:#fff;--ex:#E7E9EB;--note:#ffffcc;--note-edge:#ffeb3b;--try:#D9EEE1;--line:#ccc;--crimson:#DC143C}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.5 Verdana,"Segoe UI",sans-serif}
+a{color:#0b57d0}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;z-index:20;
+box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.topbar .brand{color:#fff;text-decoration:none;font:700 21px "Segoe UI",Arial,sans-serif;padding:0 18px;white-space:nowrap}
+.topbar .brand b{color:var(--green)}
+.topbar nav{display:flex;height:100%;overflow-x:auto}
+.topbar nav a{color:#fff;text-decoration:none;padding:0 16px;display:flex;align-items:center;font:15px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+.topbar nav a:hover{background:#000}
+.topbar nav a.active{background:var(--green)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 14px;cursor:pointer;height:100%}
+.sidebar{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--side);overflow-y:auto;padding:12px 0 40px;z-index:10}
+.sidebar h4{margin:16px 16px 6px;font:700 17px "Segoe UI",Arial,sans-serif}
+.sidebar a{display:block;padding:3px 16px;color:#000;text-decoration:none;font-size:14px}
+.sidebar a:hover{background:#ccc}
+.sidebar a.active{background:var(--green);color:#fff}
+.sidebar .sub a{padding-left:30px;font-size:12.5px;color:#333}
+.sidebar .sub a:hover{color:#000}
+main{margin-left:240px;padding:76px 32px 60px;max-width:1080px}
+h1{font:400 42px "Segoe UI",Arial,sans-serif;margin:10px 0 0}
+.subtitle{color:var(--muted);margin:2px 0 18px;font-size:14px}
+h2{font:400 28px/1.3 "Segoe UI",Arial,sans-serif;margin:24px 0 12px}
+h2 .lo{display:inline-block;background:var(--bar);color:#fff;font:700 15px Consolas,monospace;padding:3px 9px;border-radius:4px;
+vertical-align:5px;margin-right:4px}
+h3{font:400 22px "Segoe UI",Arial,sans-serif}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--crimson);background:rgba(222,222,222,.35)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:5px;
+font:17px "Segoe UI",Arial,sans-serif}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{visibility:hidden}
+.example{position:relative;background:var(--ex);padding:16px;margin:16px 0;border-radius:4px}
+.example .ex-head{font:400 20px "Segoe UI",Arial,sans-serif;margin:0 0 10px}
+.example pre{margin:0;background:var(--code-bg);border-left:4px solid var(--green);padding:12px 14px;overflow-x:auto}
+.example pre code{color:#000;background:none;font-size:15px;line-height:1.45}
+.example.plain pre{border-left-color:#999;background:#f8f8f8}
+.copy{position:absolute;top:10px;right:10px;font:12px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;
+padding:3px 9px;cursor:pointer;opacity:.75}
+.example .ex-head + .copy{top:14px}
+.copy:hover{opacity:1}
+.jk{color:mediumblue}.js{color:brown}.jc{color:green}.jn{color:red}.jt{color:#0a7a6a}
+.note{background:var(--note);border-left:6px solid var(--note-edge);padding:4px 16px;margin:16px 0}
+.tryit{background:var(--try);padding:2px 20px 8px;margin:20px 0;border-radius:4px}
+.tryit h3{margin:14px 0 6px}
+.tryit .example{background:#c3e3cf}
+details.solution{margin:12px 0 18px}
+details.solution summary{display:inline-block;background:var(--green);color:#fff;padding:8px 18px;border-radius:5px;cursor:pointer;
+font:16px "Segoe UI",Arial,sans-serif;list-style:none;user-select:none}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::after{content:" \276F"}
+details.solution[open] summary::after{content:" \276E"}
+details.solution summary:hover{background:var(--green-dark)}
+details.solution .hide,details.solution[open] .show{display:none}
+details.solution[open] .hide{display:inline}
+.sol-body{border:1px solid var(--line);border-top:4px solid var(--green);padding:4px 18px;margin-top:10px;background:#fafafa}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.w3table{border-collapse:collapse;width:100%;border:1px solid var(--line)}
+.w3table th,.w3table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}
+.w3table th{background:var(--side)}
+.w3table tbody tr:nth-child(even){background:#f1f1f1}
+ul,ol{padding-left:26px}
+li{margin:3px 0}
+.home-hero{background:var(--bar);color:#fff;text-align:center;padding:54px 20px;margin:-20px -32px 26px}
+.home-hero h1{font-size:52px;margin:0}
+.home-hero p{font-size:19px;color:#ddd}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--side);border-radius:6px;padding:8px 20px 18px}
+.card h2{font-size:24px}
+.card ol{padding-left:20px}
+.howto{background:var(--try);padding:6px 20px;border-radius:6px;margin-top:24px}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid #ddd;padding-top:12px}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-100%);transition:transform .2s;width:270px;box-shadow:2px 0 8px rgba(0,0,0,.3)}
+  body.side-open .sidebar{transform:none}
+  main{margin-left:0;padding:72px 16px 50px}
+  h1{font-size:32px}
+  h2{font-size:23px}
+  .home-hero{margin:-16px -16px 20px}
+  .home-hero h1{font-size:36px}
+  .topbar .brand{font-size:18px;padding:0 8px}
+  .topbar nav a{padding:0 10px}
+}
+@media (max-width:600px){
+  .topbar nav a.home{display:none}
+  .topbar nav a{padding:0 8px;font-size:14px}
+  .menu-btn{padding:0 10px}
+}
+@media print{
+  .topbar,.sidebar,.navbtns,.copy{display:none}
+  main{margin:0;padding:0}
+  details.solution summary{display:none}
+}
+
+.topbar nav a.active{background:var(--green-dark)}
+.example h3{margin:0 0 10px;font-size:20px}.example h3 b{font-weight:400;color:var(--muted)}
+.example p,.example ol,.example ul{margin:10px 0}
+.example .example{padding:0;margin:10px 0;background:none}
+.example .example .ex-head{font:600 13px "Segoe UI",Arial,sans-serif;color:#444;margin:10px 0 4px}
+.example .table-wrap{background:#fff}
+.out pre{background:#1f2128!important;border-left-color:#8a8f9c!important}.example.out pre code{color:#f2f2f2}
+.out.bad pre{border-left-color:#ff8a8a!important}
+.tryit,.homew{padding:2px 20px 12px;margin:20px 0;border-radius:4px}
+.homew{background:#fff4d6}.homew .example{background:#fbe6b0}.homew h3,.tryit h3{margin:14px 0 6px}
+.tryit .example,.homew .example,.sol-body .example{padding:10px}
+.sol-body .example{background:var(--ex)}
+.example .copy,.example .example .copy{top:6px;right:6px}
+.example pre{padding-right:70px}
+.flow{display:flex;flex-wrap:wrap;gap:34px;margin:18px 0}
+.flow div{flex:1 1 190px;background:#fff;border:2px solid var(--green);border-radius:6px;padding:10px 14px;position:relative}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green-dark)}
+.flow b{display:block;font-size:18px}.flow code{display:inline-block;margin:4px 0}.flow span{display:block;font-size:14px}
+@media(max-width:700px){.flow{flex-direction:column}.flow div{flex:none}.flow div:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-32px;transform:none}}
+.sidebar .soon{display:block;padding:3px 16px;font-size:14px;color:#5c6066}
+.q{border:1px solid var(--line);border-radius:6px;padding:6px 18px 14px;margin:18px 0}
+.q h3{font:600 17px/1.45 "Segoe UI",Arial,sans-serif;margin:12px 0}
+.q .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #bbb;border-radius:5px;padding:10px 14px;margin:7px 0;font:inherit;cursor:pointer;color:#000}
+.q .opt:hover:enabled{background:#eef6f1}.q .opt:disabled{color:#000;cursor:default}
+.q .opt.right{background:#c9efd9;border-color:#059862}.q .opt.wrong{background:#fbd5d5;border-color:#c62828}
+.q .why{background:#f4f4f4;padding:8px 14px;border-radius:4px;margin:10px 0 0}
+.score{position:sticky;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-weight:700;z-index:5}
+.score button{margin-left:12px;font:13px "Segoe UI",Arial,sans-serif;border:1px solid #bbb;background:#fff;border-radius:4px;padding:5px 11px;cursor:pointer}
+.sess{list-style:none;padding:0}.sess li{padding:9px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;flex-wrap:wrap}
+.sess .t{flex:1 1 220px}.sess .r{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media print{.example,.tryit,.homew{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Show lessons">&#9776;</button>
+<a class="brand" href="../index.html">AP CS <b>A</b></a><nav><a href="../index.html" class="home">Home</a><a href="../index.html#unit1" class=active>Unit 1</a><a href="../index.html#unit2">Unit 2</a><a href="../index.html#unit3">Unit 3</a><a href="../index.html#unit4">Unit 4</a></nav></header>
+<aside class="sidebar"><h4>Session 1</h4><a href="../session01/index.html">Overview</a><h4>Session 2</h4><a href="../session02/index.html">Overview</a><a href="../session02/1-5-casting-and-range.html">1.5 Casting and Range</a><a href="../session02/1-6-compound-assignment.html">1.6 Compound Assignment</a><a href="../session02/1-7-apis-and-libraries.html">1.7 APIs and Libraries</a><a href="../session02/1-8-comments.html">1.8 Comments</a><a href="../session02/1-9-method-signatures.html">1.9 Method Signatures</a><a href="../session02/1-10-calling-class-methods.html">1.10 Calling Class Methods</a><a href="../session02/1-11-math-class.html">1.11 Math Class</a><a href="../session02/quiz.html">Session 2 Quiz</a><a href="../session02/beyond-the-exam.html" class=active>Beyond the Exam</a><h4>Coming next</h4><span class="soon">3. Objects and strings</span><span class="soon">4. Making decisions</span><span class="soon">5. Compound conditions</span><span class="soon">6. Loops</span><span class="soon">7. String algorithms and nested loops</span><span class="soon">8. Writing a class</span><span class="soon">9. References, static and this</span><span class="soon">10. Data and arrays</span><span class="soon">11. Array algorithms and text files</span><span class="soon">12. ArrayList</span><span class="soon">13. 2D arrays</span><span class="soon">14. Searching and sorting</span><span class="soon">15. Recursion</span><span class="soon">16. Mock exam review</span></aside>
+<main>
+<h1>Beyond the Exam: Numbers Under the Hood</h1><p class="subtitle">Session 2 · Optional · For students who want to go further</p><div class="navbtns"><a class="btn" href="quiz.html">&#10094; Previous</a><a class="btn" href="../index.html">Home &#10095;</a></div>
+<div class="note"><p><strong>Not on the AP exam.</strong> Nothing on this page is part of the AP Computer Science A course description. Read it for interest, after you finish the session.</p></div>
+<h2 id="why-overflow-gives-a-negative-number">Why overflow gives a negative number</h2><p>A computer stores an <code>int</code> as 32 <strong>bits</strong>, each 0 or 1. The first bit shows the sign: 0 for zero and positive numbers, 1 for negative numbers.</p>
+<div class="example"><h3><b>Example:</b> Looking at the bits</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Integer</span>.toBinaryString(<span class="jn">5</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.toBinaryString(<span class="jt">Integer</span>.<span class="jt">MAX_VALUE</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.toBinaryString(<span class="jt">Integer</span>.<span class="jt">MAX_VALUE</span> + <span class="jn">1</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>101
+1111111111111111111111111111111
+10000000000000000000000000000000</code></pre></div><p><code>toBinaryString</code> leaves out zeros at the front, so line 2 shows 31 ones. Adding 1 moves the 1 into the sign bit, and the number becomes the smallest negative <code>int</code>.</p></div>
+<p>This system is called <strong>two's complement</strong>.</p><h2 id="catching-overflow">Catching overflow</h2><p><code>Math.addExact</code> and <code>Math.multiplyExact</code> stop the program when a result does not fit. That is often better than a wrong answer that nobody notices.</p>
+<div class="example"><h3><b>Example:</b> An honest calculation</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">public</span> <span class="jk">class</span> <span class="jt">Exact</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="jt">Math</span>.multiplyExact(<span class="jn">1000</span>, <span class="jn">1000</span>));
+        <span class="jt">System</span>.out.println(<span class="jt">Math</span>.multiplyExact(<span class="jn">100000</span>, <span class="jn">100000</span>));
+    }
+}</code></pre></div><div class="example plain out bad"><div class="ex-head">Output (the program stops)</div><pre><code>1000000
+Exception in thread &quot;main&quot; java.lang.ArithmeticException: integer overflow</code></pre></div></div>
+<h2 id="numbers-of-any-size">Numbers of any size</h2><p>The class <code>BigInteger</code> holds whole numbers as large as your memory allows. You use methods such as <code>add</code> and <code>multiply</code> because <code>+</code> and <code>*</code> do not work on its objects.</p>
+<div class="example"><h3><b>Example:</b> Two to the power of 100</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">import</span> java.math.<span class="jt">BigInteger</span>;
+
+<span class="jk">public</span> <span class="jk">class</span> <span class="jt">Huge</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">BigInteger</span> two = <span class="jk">new</span> <span class="jt">BigInteger</span>(<span class="js">&quot;2&quot;</span>);
+        <span class="jt">System</span>.out.println(two.pow(<span class="jn">100</span>));
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>1267650600228229401496703205376</code></pre></div></div>
+<h2 id="exact-decimal-numbers">Exact decimal numbers</h2><p>Banks cannot accept <code>0.30000000000000004</code>. The class <code>BigDecimal</code> stores decimal numbers exactly.</p>
+<div class="example"><h3><b>Example:</b> Money without round-off error</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">import</span> java.math.<span class="jt">BigDecimal</span>;
+
+<span class="jk">public</span> <span class="jk">class</span> <span class="jt">Money</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">BigDecimal</span> a = <span class="jk">new</span> <span class="jt">BigDecimal</span>(<span class="js">&quot;0.10&quot;</span>);
+        <span class="jt">BigDecimal</span> b = <span class="jk">new</span> <span class="jt">BigDecimal</span>(<span class="js">&quot;0.20&quot;</span>);
+        <span class="jt">System</span>.out.println(a.add(b));
+        <span class="jt">System</span>.out.println(<span class="jn">0.10</span> + <span class="jn">0.20</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>0.30
+0.30000000000000004</code></pre></div><p>Give the numbers as text. <code>new BigDecimal(0.1)</code> would copy the round-off error of the <code>double</code>.</p></div>
+<h2 id="prefix-and-postfix">Prefix and postfix</h2><p><code>x++</code> and <code>++x</code> both add 1. They differ when they are part of a longer expression.</p>
+<div class="example"><h3><b>Example:</b> Before or after?</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> x = <span class="jn">5</span>;
+<span class="jk">int</span> y = x++;
+<span class="jt">System</span>.out.println(x + <span class="js">&quot; &quot;</span> + y);
+
+<span class="jk">int</span> p = <span class="jn">5</span>;
+<span class="jk">int</span> q = ++p;
+<span class="jt">System</span>.out.println(p + <span class="js">&quot; &quot;</span> + q);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>6 5
+6 6</code></pre></div><p><code>x++</code> gives the old value and then adds 1. <code>++p</code> adds 1 first. Many teams avoid both forms inside expressions, because they are easy to misread.</p></div>
+<h2 id="more-from-the-math-class">More from the Math class</h2>
+<div class="example"><h3><b>Example:</b> Useful extras</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Math</span>.max(<span class="jn">8</span>, <span class="jn">3</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.min(<span class="jn">8</span>, <span class="jn">3</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.round(<span class="jn">2.6</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.floor(-<span class="jn">2.5</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.ceil(<span class="jn">2.1</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.hypot(<span class="jn">3</span>, <span class="jn">4</span>));
+<span class="jt">System</span>.out.println(-<span class="jn">7</span> % <span class="jn">3</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.floorMod(-<span class="jn">7</span>, <span class="jn">3</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>8
+3
+3
+-3.0
+3.0
+5.0
+-1
+2</code></pre></div><p><code>floor</code> goes down to the next whole number, and <code>ceil</code> goes up. In Java, <code>%</code> can give a negative result, but <code>floorMod</code> with a positive second number never does.</p></div>
+<h2 id="random-numbers-you-can-repeat">Random numbers you can repeat</h2><p>The class <code>Random</code> can start from a number called a <strong>seed</strong>. The same seed always gives the same sequence, which makes it easier to test a game.</p>
+<div class="example"><h3><b>Example:</b> A repeatable dice</h3><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">import</span> java.util.<span class="jt">Random</span>;
+
+<span class="jk">public</span> <span class="jk">class</span> <span class="jt">SeededDice</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">Random</span> first = <span class="jk">new</span> <span class="jt">Random</span>(<span class="jn">2027</span>);
+        <span class="jt">Random</span> second = <span class="jk">new</span> <span class="jt">Random</span>(<span class="jn">2027</span>);
+        <span class="jt">System</span>.out.println(first.nextInt(<span class="jn">6</span>) + <span class="jn">1</span> == second.nextInt(<span class="jn">6</span>) + <span class="jn">1</span>);
+        <span class="jt">System</span>.out.println(first.nextInt(<span class="jn">6</span>) + <span class="jn">1</span> == second.nextInt(<span class="jn">6</span>) + <span class="jn">1</span>);
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>true
+true</code></pre></div><p><code>nextInt(6)</code> gives a whole number from 0 to 5. The operator <code>==</code> checks whether two numbers are equal.</p></div>
+<h2 id="exercises">Exercises</h2>
+<div class="tryit"><h3>Exercise 1: Binary by hand</h3><p>Write 13 and 14 in binary. Then check your answers with <code>Integer.toBinaryString</code>.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><p>13 is 8 + 4 + 1, and 14 is 8 + 4 + 2.</p><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jt">System</span>.out.println(<span class="jt">Integer</span>.toBinaryString(<span class="jn">13</span>));
+<span class="jt">System</span>.out.println(<span class="jt">Integer</span>.toBinaryString(<span class="jn">14</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>1101
+1110</code></pre></div></div></details></div>
+
+<div class="tryit"><h3>Exercise 2: Seconds in a century</h3><p>How many seconds are there in 100 years of 365 days? Calculate it with <code>int</code> values and then with <code>long</code> values. Explain the difference.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> wrong = <span class="jn">100</span> * <span class="jn">365</span> * <span class="jn">24</span> * <span class="jn">60</span> * <span class="jn">60</span>;
+<span class="jk">long</span> right = <span class="jn">100L</span> * <span class="jn">365</span> * <span class="jn">24</span> * <span class="jn">60</span> * <span class="jn">60</span>;
+<span class="jt">System</span>.out.println(wrong);
+<span class="jt">System</span>.out.println(right);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>-1141367296
+3153600000</code></pre></div><p>The correct answer is larger than 2,147,483,647, so the <code>int</code> overflows. In the second line, <code>100L</code> makes every step a <code>long</code> calculation. Writing <code>long wrong = 100 * 365 * ...</code> does not help, because the overflow happens before the value is stored.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 3: Trace ++</h3><p>What does this print? Explain each step.</p><div class="example plain"><pre><code>int a = 3;
+int b = a++ + ++a;
+System.out.println(a + &quot; &quot; + b);</code></pre></div><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> a = <span class="jn">3</span>;
+<span class="jk">int</span> b = a++ + ++a;
+<span class="jt">System</span>.out.println(a + <span class="js">&quot; &quot;</span> + b);</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>5 8</code></pre></div><p><code>a++</code> gives 3, and <code>a</code> becomes 4. Then <code>++a</code> makes <code>a</code> 5 and gives 5. The sum is 8. Code like this is a puzzle, not good style.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 4: The clock problem</h3><p>It is 02:00. What time was it 5 hours ago? Calculate it with <code>%</code> and then with <code>Math.floorMod</code>, on a 24-hour clock.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">int</span> now = <span class="jn">2</span>;
+<span class="jt">System</span>.out.println((now - <span class="jn">5</span>) % <span class="jn">24</span>);
+<span class="jt">System</span>.out.println(<span class="jt">Math</span>.floorMod(now - <span class="jn">5</span>, <span class="jn">24</span>));</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>-3
+21</code></pre></div><p><code>-3</code> is not a time. <code>Math.floorMod</code> gives 21, so it was 21:00.</p></div></details></div>
+
+<div class="tryit"><h3>Exercise 5: Challenge: a fair price</h3><p>Three sweets cost 1.10 lira each. Print the total with <code>double</code> and with <code>BigDecimal</code>. Look up the method <code>multiply</code> in the <code>BigDecimal</code> documentation.</p><details class="solution"><summary><span class="show">Show solution</span><span class="hide">Hide solution</span></summary><div class="sol-body"><div class="example java"><button class="copy" type="button" title="Copy code">Copy</button><pre><code><span class="jk">import</span> java.math.<span class="jt">BigDecimal</span>;
+
+<span class="jk">public</span> <span class="jk">class</span> <span class="jt">FairPrice</span> {
+    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">void</span> main(<span class="jt">String</span>[] args) {
+        <span class="jt">System</span>.out.println(<span class="jn">1.10</span> * <span class="jn">3</span>);
+
+        <span class="jt">BigDecimal</span> price = <span class="jk">new</span> <span class="jt">BigDecimal</span>(<span class="js">&quot;1.10&quot;</span>);
+        <span class="jt">BigDecimal</span> count = <span class="jk">new</span> <span class="jt">BigDecimal</span>(<span class="js">&quot;3&quot;</span>);
+        <span class="jt">System</span>.out.println(price.multiply(count));
+    }
+}</code></pre></div><div class="example plain out"><div class="ex-head">Output</div><pre><code>3.3000000000000003
+3.30</code></pre></div><p><code>BigDecimal</code> also keeps the two decimal places, which suits prices.</p></div></details></div><div class="navbtns"><a class="btn" href="quiz.html">&#10094; Previous</a><a class="btn" href="../index.html">Home &#10095;</a></div>
+<footer>AP Computer Science A · aligned to the Course and Exam Description, V.1 (Fall 2025).</footer>
+</main>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('side-open');});
+document.querySelector('main').addEventListener('click',function(){document.body.classList.remove('side-open');});
+document.querySelectorAll('.sidebar a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('side-open');});});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').innerText;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  });
+});
+var act=document.querySelector('.sidebar a.active');if(act){act.scrollIntoView({block:'center'});}
+</script>
+</body>
+</html>
